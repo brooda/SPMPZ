@@ -78,8 +78,8 @@ test("news presents the current meetings and the project summary without mixing 
 
 test("Twin Green year summary leads the news with logos, statistics and a stable anchor", () => {
   for (const [document, title, facts] of [
-    [html, "Projekt Twin Green – podsumowanie roku", ["Partnerschaftsring Braunfels e.V.", "11–15 czerwca 2026", "89 osób z 7 krajów (51 kobiet, 38 mężczyzn)", "20–24 sierpnia 2026", "77 osób z 6 krajów"]],
-    [englishHtml, "The Twin Green project – a review of the year", ["Partnerschaftsring Braunfels e.V.", "11–15 June 2026", "89 people from 7 countries (51 women, 38 men)", "20–24 August 2026", "77 people from 6 countries"]],
+    [html, "Projekt Twin Green – podsumowanie roku", ["Partnerschaftsring Braunfels e.V.", "od 11 do 15 czerwca 2026", "od 20 do 24 sierpnia 2026"]],
+    [englishHtml, "The Twin Green project – a review of the year", ["Partnerschaftsring Braunfels e.V.", "from 11th to 15th June 2026", "from 20th to 24th August, 2026"]],
   ]) {
     assert.equal([...document.matchAll(/id="twin-green-2026"/g)].length, 1, "The shareable anchor must be unique");
     const article = document.match(/<article\b[^>]*id="twin-green-2026"[^>]*>([\s\S]*?)<\/article>/)?.[1];
@@ -89,9 +89,15 @@ test("Twin Green year summary leads the news with logos, statistics and a stable
       assert.ok(article.includes(`images/projects/twin-green/${logo}`));
       assert.ok(existsSync(resolve(root, `images/projects/twin-green/${logo}`)));
     }
-    const totals = [...article.matchAll(/<ul class="year-summary__countries"[^>]*>([\s\S]*?)<\/ul>/g)]
-      .map(([, list]) => [...list.matchAll(/<strong>(\d+)<\/strong>/g)].reduce((sum, [, count]) => sum + Number(count), 0));
-    assert.deepEqual(totals, [89, 77]);
+    const sheets = [...article.matchAll(/<table>([\s\S]*?)<\/table>/g)].map(match => match[1]);
+    assert.equal(sheets.length, 2);
+    const figures = sheets.map(sheet => [...sheet.match(/<tbody class="event-sheet__participants">([\s\S]*?)<\/tbody>/)[1].matchAll(/<th scope="row">[^<]+<\/th><td>(\d+)<\/td>/g)].map(([, value]) => Number(value)));
+    // Published exactly as in the submitted sheets; the figures are not recalculated.
+    assert.deepEqual(figures, [[51, 38, 0, 6, 4, 15, 53, 3, 4, 4, 89, 7], [47, 34, 0, 52, 6, 4, 6, 4, 5, 77, 6]]);
+    assert.deepEqual(sheets.map(sheet => sheet.match(/<div>([\s\S]*?)<\/div>/)[1].match(/<p>/g).length), [4, 11]);
+    for (const sheet of sheets) assert.match(sheet, /<caption>\s*<h4 id="[^"]+">(?:<span lang="en">)?Event Description Sheet/);
+    for (const pic of ["948138335", "868552939", "101249598"]) assert.ok(article.includes(pic));
+    assert.doesNotMatch(article, /<details|Ref\. Ares|HISTORY OF CHANGES/i);
     assert.match(article, /<a class="year-summary__more" href="https:\/\/www\.twintowns\.eu\/twingreen\/" target="_blank" rel="noopener noreferrer">/);
     assert.doesNotMatch(article, /\.pdf/);
   }
