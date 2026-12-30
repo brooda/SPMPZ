@@ -1,0 +1,10 @@
+[
+  { "pl": "index.html", "en": "english.html" },
+  { "pl": "about_pl.html", "en": "about_en.html" },
+  { "pl": "projects_pl.html", "en": "projects_en.html" },
+  { "pl": "partners_pl.html", "en": "partners_en.html" },
+  { "pl": "contact_pl.html", "en": "contact_en.html" },
+  { "pl": "projects_history_pl.html", "en": "projects_history_en.html" },
+  { "pl": "migration_project_pl.html", "en": "migration_project_en.html" },
+  { "pl": "weaving_pl.html", "en": "weaving.html" }
+]

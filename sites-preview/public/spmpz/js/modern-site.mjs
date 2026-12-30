@@ -1,103 +1,82 @@
-import { initializeGalleries } from "./gallery-lightbox.mjs";
+import { initializeGalleries } from "./gallery-lightbox.mjs?v=20260911-youth-gallery";
 
-const VALID_VARIANTS = new Set(["a", "b", "c", "d"]);
-const DEFAULT_VARIANT = "c";
-const STORAGE_KEY = "spmpz-variant";
-const THEME_COLORS = {
-  a: "#e7efe9",
-  b: "#e3eaf4",
-  c: "#f6e7cf",
-  d: "#f8ecdf",
-};
+const EUROPE_VARIANT = "d";
+const EUROPE_THEME_COLOR = "#f8ecdf";
 
-export function resolveVariant(search, stored) {
-  const requested = new URLSearchParams(search).get("variant");
-  if (VALID_VARIANTS.has(requested)) return requested;
-  return VALID_VARIANTS.has(stored) ? stored : DEFAULT_VARIANT;
+function initializeDepth(doc) {
+  const win = doc.defaultView;
+  const hero = doc.querySelector(".hero");
+  if (!hero || !win?.matchMedia) return;
+
+  const motion = win.matchMedia("(prefers-reduced-motion: no-preference)");
+  const pointer = win.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)");
+  let frame = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  const properties = ["--depth-photo", "--depth-rx", "--depth-ry"];
+
+  const render = () => {
+    frame = 0;
+    const rect = hero.getBoundingClientRect();
+    if (!pointer.matches || rect.bottom <= 0 || rect.top >= win.innerHeight) return;
+    const travel = Math.max(0, Math.min(1, -rect.top / rect.height));
+    hero.style.setProperty("--depth-photo", `${travel * 32}px`);
+    hero.style.setProperty("--depth-rx", `${3 - pointerY * 3}deg`);
+    hero.style.setProperty("--depth-ry", `${-7 + pointerX * 4}deg`);
+  };
+  const schedule = () => {
+    if (!frame) frame = win.requestAnimationFrame(render);
+  };
+  const move = (event) => {
+    const rect = hero.getBoundingClientRect();
+    pointerX = Math.max(-1, Math.min(1, (event.clientX - rect.left) / rect.width * 2 - 1));
+    pointerY = Math.max(-1, Math.min(1, (event.clientY - rect.top) / rect.height * 2 - 1));
+    schedule();
+  };
+  const resetPointer = () => {
+    pointerX = 0;
+    pointerY = 0;
+    schedule();
+  };
+  const stop = () => {
+    win.removeEventListener("scroll", schedule);
+    win.removeEventListener("resize", schedule);
+    hero.removeEventListener("pointermove", move);
+    hero.removeEventListener("pointerleave", resetPointer);
+    if (frame) win.cancelAnimationFrame(frame);
+    frame = 0;
+    pointerX = 0;
+    pointerY = 0;
+    for (const property of properties) hero.style.removeProperty(property);
+  };
+  const configure = () => {
+    stop();
+    if (!motion.matches || !pointer.matches) return;
+    win.addEventListener("scroll", schedule, { passive: true });
+    win.addEventListener("resize", schedule, { passive: true });
+    if (pointer.matches) {
+      hero.addEventListener("pointermove", move, { passive: true });
+      hero.addEventListener("pointerleave", resetPointer);
+    }
+    schedule();
+  };
+  motion.addEventListener("change", configure);
+  pointer.addEventListener("change", configure);
+  configure();
 }
 
-export function withVariant(url, variant) {
-  const next = new URL(url);
-  next.searchParams.set("variant", VALID_VARIANTS.has(variant) ? variant : DEFAULT_VARIANT);
-  return next.toString();
-}
-
-export function isLocalHtmlLink(href) {
-  if (typeof href !== "string") return false;
-  const value = href.trim();
-  if (!value || /^(?:[a-z][a-z\d+.-]*:|\/\/|#|\?)/i.test(value)) return false;
-  return value.split(/[?#]/, 1)[0].toLowerCase().endsWith(".html");
-}
-
-export function initializeSite(doc, win) {
+export function initializeSite(doc) {
   const root = doc.documentElement;
-  const buttons = [...doc.querySelectorAll("[data-variant-choice]")];
   const theme = doc.querySelector('meta[name="theme-color"]');
   const header = doc.getElementById("site-header");
   const navToggle = doc.getElementById("nav-toggle");
   const navigation = doc.getElementById("primary-navigation");
 
   root.classList.add("js");
+  root.dataset.variant = EUROPE_VARIANT;
+  theme?.setAttribute("content", EUROPE_THEME_COLOR);
   initializeGalleries(doc);
-
-  let stored = null;
-  try {
-    stored = win.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    stored = null;
-  }
-
-  const storeVariant = (variant) => {
-    try {
-      win.localStorage.setItem(STORAGE_KEY, variant);
-    } catch {
-      // Links still carry the visual choice when storage is blocked.
-    }
-  };
-
-  const applyVariant = (variant, persist = false) => {
-    const selected = VALID_VARIANTS.has(variant) ? variant : DEFAULT_VARIANT;
-    root.dataset.variant = selected;
-
-    for (const button of buttons) {
-      button.setAttribute(
-        "aria-pressed",
-        String(button.dataset.variantChoice === selected),
-      );
-    }
-
-    theme?.setAttribute("content", THEME_COLORS[selected]);
-
-    for (const link of doc.querySelectorAll('a[href]')) {
-      const href = link.getAttribute("href");
-      if (!isLocalHtmlLink(href)) continue;
-      try {
-        link.setAttribute("href", withVariant(new URL(href, win.location.href).toString(), selected));
-      } catch {
-        // Keep the original target if a preview environment exposes an invalid base URL.
-      }
-    }
-
-    if (!persist) return;
-
-    storeVariant(selected);
-
-    try {
-      win.history.replaceState(null, "", withVariant(win.location.href, selected));
-    } catch {
-      // Some local preview contexts do not allow history replacement.
-    }
-  };
-
-  const initialVariant = resolveVariant(win.location.search, stored);
-  applyVariant(initialVariant);
-  storeVariant(initialVariant);
-
-  for (const button of buttons) {
-    button.addEventListener("click", () => {
-      applyVariant(button.dataset.variantChoice, true);
-    });
-  }
+  initializeDepth(doc);
 
   const closeMenu = () => {
     if (header) header.dataset.navOpen = "false";
@@ -122,5 +101,5 @@ export function initializeSite(doc, win) {
 }
 
 if (typeof document !== "undefined" && typeof window !== "undefined") {
-  initializeSite(document, window);
+  initializeSite(document);
 }

@@ -81,13 +81,16 @@ function galleryFixture() {
     ["[data-gallery-dialog]", dialog],
     ["[data-gallery-image]", image],
     ["[data-gallery-caption]", caption],
+    ["figcaption[data-gallery-caption]", caption],
     ["[data-gallery-status]", status],
     ["[data-gallery-previous]", previous],
     ["[data-gallery-next]", next],
     ["[data-gallery-close]", close],
   ]);
   const section = {
-    querySelector: (selector) => selectors.get(selector) ?? null,
+    querySelector: (selector) => selector === "[data-gallery-caption]"
+      ? links.find((link) => link.getAttribute("data-gallery-caption") !== null) ?? caption
+      : selectors.get(selector) ?? null,
     querySelectorAll: (selector) => selector === "[data-gallery-item]" ? links : [],
   };
 
@@ -128,4 +131,17 @@ test("lightbox opens a photo and supports buttons, keyboard and focus return", (
   gallery.close.dispatch("click");
   assert.equal(gallery.dialog.open, false);
   assert.equal(gallery.links[0].focused, true);
+});
+
+test("photo captions update the lightbox without overwriting the gallery teaser", () => {
+  const gallery = galleryFixture();
+  gallery.links[0].setAttribute("data-gallery-caption", "Warsztaty kulinarne");
+  gallery.links[0].textContent = "Galeria zdjęć — 8 zdjęć — Zobacz galerię";
+  initializeGallery(gallery.section);
+  gallery.links[0].dispatch("click", { preventDefault() {} });
+  assert.equal(gallery.caption.textContent, "Warsztaty kulinarne");
+  assert.equal(gallery.links[0].textContent, "Galeria zdjęć — 8 zdjęć — Zobacz galerię");
+  gallery.next.dispatch("click");
+  assert.equal(gallery.caption.textContent, "Prezentacja — Archiwum SPMPZ");
+  assert.equal(gallery.links[0].textContent, "Galeria zdjęć — 8 zdjęć — Zobacz galerię");
 });

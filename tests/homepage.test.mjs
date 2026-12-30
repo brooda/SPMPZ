@@ -24,8 +24,6 @@ test("homepage exposes the agreed sections and current lead story", () => {
     "projekty",
     "o-nas",
     "kontakt",
-    "variant-a",
-    "variant-b",
     "nav-toggle",
   ]) {
     assert.match(html, new RegExp(`id=["']${id}["']`));
@@ -55,13 +53,20 @@ test("homepage exposes the agreed sections and current lead story", () => {
   }
 });
 
-test("news presents only the current Twin Green story", () => {
+test("news presents the two current meetings without mixing in the project archive", () => {
   for (const [document, label] of [
     [html, "Polish"],
     [englishHtml, "English"],
   ]) {
     const news = section(document, "aktualnosci", "partnerzy");
     assert.match(news, /Twin Green/i, `${label} news is missing Twin Green`);
+    const articles = [...news.matchAll(/<article\b[^>]*data-news-story="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+    assert.deepEqual(articles.map(match => match[1]), ["twin-green-2026", "youth-for-europe-2026"]);
+    assert.match(articles[0][2], /gallery:twin-green-2026:start/);
+    assert.match(articles[1][2], /Youth for Europe/);
+    assert.match(articles[1][2], /datetime="2026-08"/);
+    assert.match(articles[1][2], /gallery:youth-for-europe-2026:start/);
+    assert.doesNotMatch(articles[1][2], /gallery:twin-green|kronikatygodnia|zamojska\.pl/);
     assert.doesNotMatch(
       news,
       /archive-stream|report_22\/report\.pdf|migration_project_|projects_history_/i,
@@ -70,12 +75,31 @@ test("news presents only the current Twin Green story", () => {
   }
 });
 
-test("Twin Green exposes the same compact six-photo gallery in both languages", () => {
-  const polishNews = section(html, "aktualnosci", "partnerzy");
-  const englishNews = section(englishHtml, "aktualnosci", "partnerzy");
+test("Youth for Europe preserves the complete supplied account in Polish and English", () => {
+  for (const [document, phrases] of [
+    [html, ["Youth for Europe w Zamościu", "pierwszym tygodniu sierpnia 2026 roku", "dwudziestu", "siedmiu", "Wieprz", "Paintball Kontra", "Szewni Dolnej", "Zamojskiego Klubu Golfowego", "Skarbiec Wina", "Zamojskiej Akademii Kultury", "Zamojskiego Domu Kultury", "Rafała Zwolaka", "bardzo udane"]],
+    [englishHtml, ["Youth for Europe in Zamość", "first week of August 2026", "twenty", "seven", "Wieprz", "Paintball Kontra", "Szewnia Dolna", "Zamość Golf Club", "Skarbiec Wina", "Zamość Academy of Culture", "Zamość Cultural Centre", "Rafał Zwolak", "great success"]],
+  ]) {
+    const article = document.match(/<article\b[^>]*data-news-story="youth-for-europe-2026"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    assert.ok(article, "Missing current youth meeting article");
+    for (const phrase of phrases) assert.ok(article.includes(phrase), `Missing detail: ${phrase}`);
+    assert.doesNotMatch(article, /spotkania,,|bieżącego roku/);
+    assert.equal([...article.matchAll(/<p(?: class="story-intro")?>/g)].length, 8, "Banner and all seven account paragraphs remain available");
+  }
+});
+
+test("Twin Green exposes the complete compact gallery in both languages", () => {
+  const twinGreen = document => {
+    const article = section(document, "aktualnosci", "partnerzy")
+      .match(/<article\b[^>]*data-news-story="twin-green-2026"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    assert.ok(article, "Twin Green must retain its own article and gallery");
+    return article;
+  };
+  const polishNews = twinGreen(html);
+  const englishNews = twinGreen(englishHtml);
 
   for (const [news, language] of [[polishNews, "Polish"], [englishNews, "English"]]) {
-    assert.equal([...news.matchAll(/data-gallery-item/g)].length, 6, `${language} gallery must contain six photos`);
+    assert.equal([...news.matchAll(/data-gallery-item/g)].length, 35, `${language} gallery must contain all 35 distinct photos`);
     assert.match(news, /data-meeting-gallery="twin-green-2026"/);
     assert.match(news, /class="meeting-gallery__teaser"/);
     assert.match(news, /<dialog class="gallery-lightbox" data-gallery-dialog/);
@@ -233,13 +257,12 @@ test("sitewide headings stay within an editorial scale", () => {
   }
 });
 
-test("stylesheet defines both designs and accessibility adaptations", () => {
+test("stylesheet defines the Europe design and accessibility adaptations", () => {
   assert.equal(existsSync(cssPath), true, "Modern stylesheet is missing");
   const css = readFileSync(cssPath, "utf8");
 
   for (const pattern of [
-    /\[data-variant=["']a["']\]/,
-    /\[data-variant=["']b["']\]/,
+    /html\[data-variant=["']d["']\]/,
     /@media\s*\([^)]*max-width/,
     /:focus-visible/,
     /prefers-reduced-motion:\s*reduce/,
@@ -248,7 +271,7 @@ test("stylesheet defines both designs and accessibility adaptations", () => {
   }
 });
 
-test("both variants follow the Genesio MD3 token model with green and blue palettes", () => {
+test("Europe follows the Genesio MD3 token model", () => {
   const css = readFileSync(cssPath, "utf8");
 
   for (const token of [
@@ -263,20 +286,10 @@ test("both variants follow the Genesio MD3 token model with green and blue palet
     assert.ok(css.includes(token), `Missing Genesio token: ${token}`);
   }
 
-  assert.match(css, /html\[data-variant=["']a["']\][\s\S]*--md-sys-color-primary:\s*#176b4d/i);
-  assert.match(css, /html\[data-variant=["']b["']\][\s\S]*--md-sys-color-primary:\s*#315f9f/i);
+  assert.match(css, /html\[data-variant=["']d["']\][\s\S]*--md-sys-color-primary:\s*#9b302d/i);
+  assert.match(css, /html\[data-variant=["']d["']\][\s\S]*--md-sys-color-secondary:\s*#966613/i);
   assert.doesNotMatch(css, /#b3312d|#ff6b4a|#c7f36b/i);
-  assert.match(html, /<span>Zielony<\/span>/);
-  assert.match(html, /<span>Niebieski<\/span>/);
-});
-
-test("the Zamość variant uses the logo-led fortress palette and motif", () => {
-  const css = readFileSync(cssPath, "utf8");
-
-  assert.match(css, /html\[data-variant=["']c["']\][\s\S]*--md-sys-color-primary:\s*#a92725/i);
-  assert.match(css, /html\[data-variant=["']c["']\][\s\S]*--md-sys-color-secondary:\s*#7a5b00/i);
-  assert.match(css, /\[data-variant=["']c["']\] \.hero__inner::after[\s\S]*clip-path:\s*polygon\(/i);
-  assert.match(html, /id="variant-c"[^>]+data-variant-choice="c"[^>]*>[\s\S]*?<span>Zamość<\/span>/);
+  assert.doesNotMatch(html, /variant-picker|data-variant-choice|id="variant-[a-d]"/);
 });
 
 test("the Twin Green story keeps its green background in every visual variant", () => {

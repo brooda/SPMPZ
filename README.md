@@ -62,6 +62,8 @@ gallery-sources/<identyfikator>/
 
 Pole `photos` może być pustą tablicą. Wtedy generator usuwa wcześniejszą zawartość slotu i nie pozostawia na stronie pustej sekcji galerii. Gotowy przykład znajduje się w `gallery-sources/twin-green-2026/`.
 
+Zdjęcia ze spotkania **Youth for Europe w Zamościu (sierpień 2026)** wstaw do `gallery-sources/youth-for-europe-2026/originals/`. Potem uzupełnij listę `photos` w sąsiednim `gallery.json` lub napisz, że zdjęcia są już w folderze, aby przygotować ich kolejność i opisy. Samo wstawienie plików nie publikuje zdjęć. Artykuł ma osobną galerię obok Twin Green; bez zdjęć nie pokazuje pustej sekcji.
+
 Do podglądu po samej zmianie galerii uruchom:
 
 ```bash
@@ -77,6 +79,26 @@ npm run package:ftp
 ```
 
 Na serwer FTP wyślij **zawartość** katalogu `dist/ftp/`. Pakiet zawiera stronę i zoptymalizowane zdjęcia, ale celowo pomija oryginały z `gallery-sources/`, testy, dokumentację i narzędzia deweloperskie.
+
+## SEO i bezpieczna publikacja
+
+Zakres SEO obejmuje 16 istniejących stron, bez tworzenia nowych podstron. Rejestr ich par językowych jest w `seo/pages.json`.
+
+`npm run package:ftp` automatycznie:
+
+1. Przygotowuje favicon z obecnego logo oraz generuje canonical, hreflang PL/EN, dane udostępniania i JSON-LD organizacji/witryny, `robots.txt` i `sitemap.xml`.
+2. Przygotowuje cztery rozmiary zdjęcia głównego WebP, zachowując oryginalny JPG.
+3. Synchronizuje galerie i istniejący podgląd oraz buduje `dist/ftp/`.
+
+Generator nie zmienia `<title>`, meta description ani widocznej treści. Zatwierdzone poprawki tytułów/opisów wprowadza się w HTML **poza** blokiem `spmpz-seo`, a następnie ponownie uruchamia pakowanie. Nie edytuj ręcznie metadanych wewnątrz generowanego bloku. Weryfikacyjny tag Search Console też umieszczaj poza nim.
+
+Ikona karty powstaje z `images/site/spmpz-logo.png`, bez zmiany samego logo: `favicon.ico` zawiera rozmiary 16/32/48 px, `images/site/favicon-96.png` ma 96 px, a `images/site/apple-touch-icon.png` 180 px. `npm run build:favicons` odtwarza je deterministycznie, zachowując proporcje i przezroczyste dopełnienie do kwadratu. Linki ikon są w generowanym bloku wszystkich 16 stron PL/EN; zasoby trafiają do paczki FTP i istniejącego podglądu. Po publikacji sprawdź także adresy ikon i ponownie otwórz kartę, jeśli przeglądarka nadal pokazuje zapamiętaną ikonę.
+
+Przed nadpisaniem serwerowego `.htaccess` odczytaj jego bieżącą wersję i zachowaj kopię poza publicznym katalogiem. Scal dodatkowe reguły hostingu; nie zastępuj ich w ciemno lokalnym plikiem. Do publikacji używaj `public_html` wskazanego przez panel dla domeny, po potwierdzeniu zgodności katalogu HTTPS.
+
+Uruchom `npm test` i `git diff --check`. Na macOS test integracyjny uruchamia odizolowany Apache i sprawdza przekierowania, kodowanie adresów, kompresję i brak pętli. Na innych platformach bez tych modułów ten test jest pomijany. Hosting używa LiteSpeed, więc testy publicznych adresów po publikacji pozostają obowiązkowe.
+
+Po publikacji uruchom `npm run check:live-seo`. To osobna, tylko odczytowa kontrola produkcji: porównuje 16 HTML i 9 zasobów ze źródłami, sprawdza przekierowania HTTP/www i aliasy, zachowanie znaków zakodowanych w adresach, gzip, MIME oraz rzeczywisty 404. Nie uruchamia się automatycznie w testach offline i nie jest pomiarem pozycji Google ani Core Web Vitals.
 
 ## Documentation
 

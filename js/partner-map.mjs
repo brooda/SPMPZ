@@ -4,6 +4,7 @@ import {
   partnerCities,
   renderPartnerPopup,
 } from "./partner-map-data.mjs";
+import { initializeMapJourney } from "./map-journey.mjs";
 
 const leaflet = globalThis.L;
 
@@ -45,6 +46,7 @@ if (leaflet) {
     map.fitBounds(partnerCities.map((city) => [city.coordinates.lat, city.coordinates.lng]), {
       padding: [38, 38],
     });
+    void initializeMapJourney(document, map, element);
 
     let selectedCity = null;
     let routeLayer = null;

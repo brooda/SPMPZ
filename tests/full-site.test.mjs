@@ -36,8 +36,8 @@ test("every Polish page has a modern English counterpart", () => {
 
     const polishHtml = read(polish);
     const englishHtml = read(english);
-    assert.match(polishHtml, /<html\s+lang="pl"[^>]*data-variant="c"/);
-    assert.match(englishHtml, /<html\s+lang="en"[^>]*data-variant="c"/);
+    assert.match(polishHtml, /<html\s+lang="pl"[^>]*data-variant="d"/);
+    assert.match(englishHtml, /<html\s+lang="en"[^>]*data-variant="d"/);
     assert.ok(polishHtml.includes(`href="${english}"`), `${polish} must link to ${english}`);
     assert.ok(englishHtml.includes(`href="${polish}"`), `${english} must link to ${polish}`);
   }
@@ -46,20 +46,19 @@ test("every Polish page has a modern English counterpart", () => {
 test("every canonical page exposes the shared accessible shell", () => {
   for (const page of canonicalPages) {
     const html = read(page);
-    for (const id of ["site-header", "nav-toggle", "primary-navigation", "variant-a", "variant-b", "variant-c", "main-content"]) {
+    for (const id of ["site-header", "nav-toggle", "primary-navigation", "main-content"]) {
       assert.match(html, new RegExp(`id="${id}"`), `${page} missing #${id}`);
     }
-    assert.match(html, /<meta name="theme-color" content="#f6e7cf">/);
-    assert.match(html, /id="variant-a"[^>]+aria-pressed="false"/);
-    assert.match(html, /id="variant-c"[^>]+aria-pressed="true"/);
+    assert.match(html, /<meta name="theme-color" content="#f8ecdf">/);
+    assert.doesNotMatch(html, /variant-picker|data-variant-choice|id="variant-[a-d]"/);
     assert.match(
       html,
       /<img class="brand__mark" src="images\/site\/spmpz-logo\.png"[^>]*alt="">/,
       `${page} must display the association logo`,
     );
     assert.match(html, /data-page="[a-z-]+"/);
-    assert.match(html, /href="css\/modern\.css"/);
-    assert.match(html, /src="js\/modern-site\.mjs"/);
+    assert.match(html, /href="css\/modern\.css(?:\?[^"\s]+)?"/);
+    assert.match(html, /src="js\/modern-site\.mjs(?:\?[^"\s]+)?"/);
     assert.doesNotMatch(html, /css\/style(?:-desktop|-mobile|-1000px)?\.css|js\/skel(?:-panels)?\.min\.js/i);
     assert.doesNotMatch(html, /Template strony:|Page template:/i);
   }

@@ -1,0 +1,109 @@
+{
+  "id": "youth-for-europe-2026",
+  "eyebrow": {
+    "pl": "Youth for Europe w obiektywie",
+    "en": "Youth for Europe in pictures"
+  },
+  "pages": {
+    "pl": "index.html",
+    "en": "english.html"
+  },
+  "photos": [
+    {
+      "id": "warsztaty-kulinarne",
+      "source": "WhatsApp Image 2026-09-11 at 18.39.57 (3).jpeg",
+      "alt": {
+        "pl": "Uczestnicy Youth for Europe wspólnie przygotowują dania przy długim stole podczas warsztatów kulinarnych",
+        "en": "Youth for Europe participants prepare dishes together at a long table during a cooking workshop"
+      },
+      "caption": {
+        "pl": "Warsztaty kulinarne podczas Youth for Europe w Zamościu",
+        "en": "Cooking workshop during Youth for Europe in Zamość"
+      }
+    },
+    {
+      "id": "nauka-golfa",
+      "source": "WhatsApp Image 2026-09-11 at 18.26.06.jpeg",
+      "alt": {
+        "pl": "Uczestnicy spotkania ćwiczą uderzenia piłek kijami golfowymi na trawiastym terenie",
+        "en": "Meeting participants practise hitting golf balls on a grassy outdoor area"
+      },
+      "caption": {
+        "pl": "Nauka podstaw gry w golfa",
+        "en": "Learning the basics of golf"
+      }
+    },
+    {
+      "id": "paintball-grupa",
+      "source": "WhatsApp Image 2026-09-11 at 18.31.03 (1).jpeg",
+      "alt": {
+        "pl": "Grupowe zdjęcie uczestników Youth for Europe w strojach do paintballa na tle drzew",
+        "en": "Group photo of Youth for Europe participants in paintball clothing in front of trees"
+      },
+      "caption": {
+        "pl": "Wspólne zdjęcie podczas zajęć paintballowych",
+        "en": "Group photo during the paintball activity"
+      }
+    },
+    {
+      "id": "paintball-uczestnicy",
+      "source": "WhatsApp Image 2026-09-11 at 18.31.03.jpeg",
+      "alt": {
+        "pl": "Trzej uczestnicy spotkania pozują do czarno-białego zdjęcia w strojach maskujących do paintballa",
+        "en": "Three meeting participants pose for a black-and-white photo in camouflage paintball clothing"
+      },
+      "caption": {
+        "pl": "Uczestnicy podczas sportowej części spotkania",
+        "en": "Participants during the sporting activities"
+      }
+    },
+    {
+      "id": "wspolne-gotowanie",
+      "source": "WhatsApp Image 2026-09-11 at 18.39.57 (1).jpeg",
+      "alt": {
+        "pl": "Uczestnik miesza zawartość dużego garnka, a pozostali obserwują przygotowanie dania",
+        "en": "A participant stirs a large pot while the others watch the dish being prepared"
+      },
+      "caption": {
+        "pl": "Wspólne gotowanie i poznawanie lokalnej kuchni",
+        "en": "Cooking together and discovering local cuisine"
+      }
+    },
+    {
+      "id": "przygotowanie-potraw",
+      "source": "WhatsApp Image 2026-09-11 at 18.39.57 (2).jpeg",
+      "alt": {
+        "pl": "Uczestnicy dodają składniki do garnka podczas warsztatów kulinarnych",
+        "en": "Participants add ingredients to a pot during the cooking workshop"
+      },
+      "caption": {
+        "pl": "Przygotowanie potraw podczas warsztatów",
+        "en": "Preparing dishes during the workshop"
+      }
+    },
+    {
+      "id": "degustacja",
+      "source": "WhatsApp Image 2026-09-11 at 18.39.57.jpeg",
+      "alt": {
+        "pl": "Uczestnik nalewa różową zupę z dużego garnka do miseczki trzymanej przez uczestniczkę",
+        "en": "A participant serves pink soup from a large pot into a bowl held by another participant"
+      },
+      "caption": {
+        "pl": "Degustacja wspólnie przygotowanego dania",
+        "en": "Tasting a dish prepared together"
+      }
+    },
+    {
+      "id": "przygotowanie-ciasta",
+      "source": "WhatsApp Image 2026-09-11 at 18.39.58.jpeg",
+      "alt": {
+        "pl": "Uczestnicy warsztatów wyrabiają ciasto na drewnianych deskach przy wspólnym stole",
+        "en": "Workshop participants knead dough on wooden boards at a shared table"
+      },
+      "caption": {
+        "pl": "Praca z ciastem podczas warsztatów kulinarnych",
+        "en": "Working with dough during the cooking workshop"
+      }
+    }
+  ]
+}

@@ -91,7 +91,7 @@ export function packageSite({ root = projectRoot, output = resolve(root, "dist/f
   for (const entry of readdirSync(resolvedRoot, { withFileTypes: true })) {
     if (!entry.isFile()) continue;
     const extension = extname(entry.name).toLowerCase();
-    if (entry.name !== ".htaccess" && extension !== ".html" && extension !== ".pdf") continue;
+    if (![".htaccess", "robots.txt", "sitemap.xml", "favicon.ico"].includes(entry.name) && extension !== ".html" && extension !== ".pdf") continue;
     copyFileSync(resolve(resolvedRoot, entry.name), resolve(resolvedOutput, entry.name));
   }
 

@@ -1,19 +1,38 @@
 <!doctype html>
-<html lang="pl" data-variant="c">
+<html lang="pl" data-variant="d">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f6e7cf">
-    <meta
-      name="description"
-      content="Stowarzyszenie Przyjaciół Miast Partnerskich Zamościa — międzynarodowe spotkania, wymiany mieszkańców i projekty europejskie."
-    >
-    <title>SPMPZ — Zamość bliżej Europy</title>
-    <link rel="stylesheet" href="css/modern.css">
-    <script type="module" src="js/modern-site.mjs"></script>
+    <meta name="theme-color" content="#f8ecdf">
+    <meta name="description" content="Poznaj SPMPZ: stowarzyszenie łączące mieszkańców Zamościa i europejskich miast przez spotkania, wymiany i wspólne projekty. Sprawdź nasze działania.">
+    <title>Stowarzyszenie Przyjaciół Miast Partnerskich Zamościa</title>
+    <link rel="stylesheet" href="css/modern.css?v=20260911-youth-gallery">
+    <script type="module" src="js/modern-site.mjs?v=20260911-youth-gallery"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script type="module" src="js/partner-map.mjs"></script>
+    <!-- spmpz-seo:start -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="images/site/favicon-96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/site/apple-touch-icon.png">
+    <link rel="canonical" href="https://spmpz.zamosc.pl/">
+    <link rel="alternate" hreflang="pl" href="https://spmpz.zamosc.pl/">
+    <link rel="alternate" hreflang="en" href="https://spmpz.zamosc.pl/english.html">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SPMPZ">
+    <meta property="og:locale" content="pl_PL">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta property="og:url" content="https://spmpz.zamosc.pl/">
+    <meta property="og:title" content="Stowarzyszenie Przyjaciół Miast Partnerskich Zamościa">
+    <meta property="og:description" content="Poznaj SPMPZ: stowarzyszenie łączące mieszkańców Zamościa i europejskich miast przez spotkania, wymiany i wspólne projekty. Sprawdź nasze działania.">
+    <meta property="og:image" content="https://spmpz.zamosc.pl/images/site/hero-zamosc.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Stowarzyszenie Przyjaciół Miast Partnerskich Zamościa">
+    <meta name="twitter:description" content="Poznaj SPMPZ: stowarzyszenie łączące mieszkańców Zamościa i europejskich miast przez spotkania, wymiany i wspólne projekty. Sprawdź nasze działania.">
+    <meta name="twitter:image" content="https://spmpz.zamosc.pl/images/site/hero-zamosc.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://spmpz.zamosc.pl/#organization","name":"Stowarzyszenie Przyjaciół Miast Partnerskich Zamościa","alternateName":"SPMPZ","url":"https://spmpz.zamosc.pl/","logo":"https://spmpz.zamosc.pl/images/site/spmpz-logo.png"},{"@type":"WebSite","@id":"https://spmpz.zamosc.pl/#website","url":"https://spmpz.zamosc.pl/","name":"SPMPZ","alternateName":"Stowarzyszenie Przyjaciół Miast Partnerskich Zamościa","inLanguage":["pl","en"],"publisher":{"@id":"https://spmpz.zamosc.pl/#organization"}}]}</script>
+    <!-- spmpz-seo:end -->
   </head>
   <body data-page="home">
     <div class="page-top" id="top" aria-hidden="true"></div>
@@ -52,22 +71,6 @@
 
         <div class="header-tools">
           <a class="language-link" href="english.html" lang="en" hreflang="en">EN</a>
-          <fieldset class="variant-picker" aria-label="Wybierz wygląd strony">
-            <legend>Wygląd</legend>
-            <button id="variant-a" type="button" data-variant-choice="a" aria-pressed="false">
-              A
-              <span>Zielony</span>
-            </button>
-            <button id="variant-b" type="button" data-variant-choice="b" aria-pressed="false">
-              B
-              <span>Niebieski</span>
-            </button>
-            <button id="variant-c" type="button" data-variant-choice="c" aria-pressed="true">
-              C
-              <span>Zamość</span>
-            </button>
-            <button id="variant-d" type="button" data-variant-choice="d" aria-pressed="false">D <span>Europa</span></button>
-          </fieldset>
         </div>
       </div>
     </header>
@@ -90,7 +93,10 @@
 
           <figure class="hero__media image-frame">
             <img
-              src="images/site/hero-zamosc.jpg"
+              src="images/site/hero-zamosc-1280.webp"
+              srcset="images/site/hero-zamosc-640.webp 640w, images/site/hero-zamosc-960.webp 960w, images/site/hero-zamosc-1280.webp 1280w, images/site/hero-zamosc-1920.webp 1920w"
+              sizes="(max-width: 920px) 100vw, (max-width: 1280px) 50vw, 590px"
+              fetchpriority="high"
               width="1920"
               height="1280"
               alt="Ratusz i Rynek Wielki w Zamościu"
@@ -131,7 +137,9 @@
             </p>
           </header>
 
-          <article class="lead-story">
+          <div class="news-grid">
+          <article class="news-entry" data-news-story="twin-green-2026" aria-labelledby="twin-green-title">
+          <div class="lead-story">
             <div class="lead-story__visual" aria-hidden="true">
               <span class="story-number">01</span>
               <div class="orbit orbit--one"></div>
@@ -141,11 +149,11 @@
 
             <div class="lead-story__content">
               <div class="story-meta">
-                <span class="tag">Najważniejsze</span>
+                <span class="tag">Spotkanie międzynarodowe</span>
                 <time datetime="2026-08-24">24 sierpnia 2026</time>
                 <span>Zamość</span>
               </div>
-              <h3>Europejskie miasta rozmawiały w Zamościu o zielonej przyszłości</h3>
+              <h3 id="twin-green-title">Europejskie miasta rozmawiały w Zamościu o zielonej przyszłości</h3>
               <p class="story-intro">
                 Zakończyło się zamojskie spotkanie projektu <strong>Twin Green</strong>,
                 poświęconego gospodarce o obiegu zamkniętym, zrównoważonej energii i temu,
@@ -175,7 +183,7 @@
                 <li><span>HU</span> Węgry</li>
               </ul>
             </div>
-          </article>
+          </div>
 
           <div class="coverage" aria-labelledby="coverage-title">
             <div class="coverage__intro">
@@ -228,14 +236,14 @@
 
           <!-- gallery:twin-green-2026:start -->
         <section class="meeting-gallery" data-meeting-gallery="twin-green-2026" aria-labelledby="gallery-twin-green-2026-title">
-          <a class="meeting-gallery__teaser" href="images/meetings/twin-green-2026/uczestnicy-large.webp" data-gallery-item data-gallery-alt="Uczestnicy międzynarodowego spotkania Twin Green siedzą w sali konferencyjnej" data-gallery-caption="Uczestnicy spotkania podczas części konferencyjnej · Archiwum SPMPZ" aria-label="Otwórz galerię zdjęć: 6 zdjęć">
+          <a class="meeting-gallery__teaser" href="images/meetings/twin-green-2026/uczestnicy-large.webp" data-gallery-item data-gallery-alt="Uczestnicy międzynarodowego spotkania Twin Green siedzą w sali konferencyjnej" data-gallery-caption="Uczestnicy spotkania podczas części konferencyjnej · Archiwum SPMPZ" aria-label="Otwórz galerię zdjęć: 35 zdjęć">
             <span class="meeting-gallery__thumbnail">
               <img src="images/meetings/twin-green-2026/uczestnicy-thumb.webp" width="640" height="296" loading="lazy" decoding="async" alt="Uczestnicy międzynarodowego spotkania Twin Green siedzą w sali konferencyjnej">
             </span>
             <span class="meeting-gallery__summary">
               <p class="eyebrow">Twin Green w obiektywie</p>
               <h3 id="gallery-twin-green-2026-title">Galeria zdjęć</h3>
-              <span class="meeting-gallery__count">6 zdjęć</span>
+              <span class="meeting-gallery__count">35 zdjęć</span>
               <strong class="meeting-gallery__action">Zobacz galerię <span aria-hidden="true">→</span></strong>
             </span>
           </a>
@@ -244,6 +252,35 @@
           <a href="images/meetings/twin-green-2026/pgk-large.webp" data-gallery-item data-gallery-alt="Prelegent podczas prezentacji Przedsiębiorstwa Gospodarki Komunalnej w Zamościu" data-gallery-caption="Prezentacja Przedsiębiorstwa Gospodarki Komunalnej w Zamościu · Archiwum SPMPZ" hidden></a>
           <a href="images/meetings/twin-green-2026/wystapienie-large.webp" data-gallery-item data-gallery-alt="Uczestniczka spotkania przemawia z mikrofonem na scenie" data-gallery-caption="Wystąpienie podczas międzynarodowego spotkania · Archiwum SPMPZ" hidden></a>
           <a href="images/meetings/twin-green-2026/dyskusja-large.webp" data-gallery-item data-gallery-alt="Dwaj uczestnicy z mikrofonami podczas dyskusji na scenie" data-gallery-caption="Rozmowa i wymiana doświadczeń uczestników · Archiwum SPMPZ" hidden></a>
+          <a href="images/meetings/twin-green-2026/energia-sloneczna-large.webp" data-gallery-item data-gallery-alt="Prelegent z mikrofonem omawia projekt farmy słonecznej na scenie z flagami państw partnerskich" data-gallery-caption="Prezentacja projektu farmy słonecznej" hidden></a>
+          <a href="images/meetings/twin-green-2026/od-planu-do-energii-large.webp" data-gallery-item data-gallery-alt="Prelegent przedstawia slajd z etapami realizacji farmy słonecznej" data-gallery-caption="Od planu do produkcji energii" hidden></a>
+          <a href="images/meetings/twin-green-2026/uczestnicy-konferencji-large.webp" data-gallery-item data-gallery-alt="Uczestnicy Twin Green z zielonymi identyfikatorami siedzą w rzędach foteli sali konferencyjnej" data-gallery-caption="Uczestnicy podczas prezentacji" hidden></a>
+          <a href="images/meetings/twin-green-2026/rozmowy-przy-stole-large.webp" data-gallery-item data-gallery-alt="Uczestnicy spotkania rozmawiają przy długim nakrytym stole w drewnianym pawilonie" data-gallery-caption="Rozmowy przy wspólnym stole" hidden></a>
+          <a href="images/meetings/twin-green-2026/prezentacja-farmy-slonecznej-large.webp" data-gallery-item data-gallery-alt="Widok sceny z prelegentem i ekranem pokazującym etapy budowy farmy słonecznej" data-gallery-caption="Wymiana doświadczeń o energii słonecznej" hidden></a>
+          <a href="images/meetings/twin-green-2026/spotkanie-gmina-zamosc-large.webp" data-gallery-item data-gallery-alt="Uczestnicy witają się przy ekranie z prezentacją Gminy Zamość w drewnianym pawilonie" data-gallery-caption="Spotkanie z prezentacją Gminy Zamość" hidden></a>
+          <a href="images/meetings/twin-green-2026/rozmowa-gmina-zamosc-large.webp" data-gallery-item data-gallery-alt="Uczestnik przemawia z mikrofonem obok ekranu z napisem Gmina Zamość" data-gallery-caption="Rozmowa podczas spotkania" hidden></a>
+          <a href="images/meetings/twin-green-2026/wspolny-posilek-large.webp" data-gallery-item data-gallery-alt="Uczestnicy Twin Green rozmawiają podczas posiłku przy stoliku w restauracji" data-gallery-caption="Wspólny posiłek i rozmowy uczestników" hidden></a>
+          <a href="images/meetings/twin-green-2026/spotkanie-w-plenerze-large.webp" data-gallery-item data-gallery-alt="Grupa uczestników gromadzi się na placu przed drewnianym pawilonem" data-gallery-caption="Wspólne chwile w plenerze" hidden></a>
+          <a href="images/meetings/twin-green-2026/przy-restauracyjnym-stole-large.webp" data-gallery-item data-gallery-alt="Sześcioro uczestników spotkania pozuje przy restauracyjnym stole z posiłkami" data-gallery-caption="Spotkanie przy restauracyjnym stole" hidden></a>
+          <a href="images/meetings/twin-green-2026/integracja-w-plenerze-large.webp" data-gallery-item data-gallery-alt="Uczestnicy ustawiają się w grupie przed drewnianym budynkiem podczas zajęć w plenerze" data-gallery-caption="Integracja uczestników na świeżym powietrzu" hidden></a>
+          <a href="images/meetings/twin-green-2026/spacer-po-miescie-large.webp" data-gallery-item data-gallery-alt="Uczestnicy spacerują po brukowanym placu przy dużym zabytkowym budynku" data-gallery-caption="Poznawanie zabytków podczas wspólnego spaceru" hidden></a>
+          <a href="images/meetings/twin-green-2026/zwiedzanie-wnetrza-large.webp" data-gallery-item data-gallery-alt="Grupa zwiedzających ogląda wnętrze świątyni ze złotymi świecznikami i malowidłami" data-gallery-caption="Zwiedzanie zabytkowego wnętrza" hidden></a>
+          <a href="images/meetings/twin-green-2026/detale-zabytku-large.webp" data-gallery-item data-gallery-alt="Zwiedzający oglądają świece i zdobienia we wnętrzu zabytkowej świątyni" data-gallery-caption="Poznawanie lokalnego dziedzictwa" hidden></a>
+          <a href="images/meetings/twin-green-2026/pamiatkowe-zdjecie-rzezba-large.webp" data-gallery-item data-gallery-alt="Uczestniczka pozuje obok rzeźby chrząszcza grającego na skrzypcach" data-gallery-caption="Pamiątkowe zdjęcie podczas zwiedzania" hidden></a>
+          <a href="images/meetings/twin-green-2026/wspolne-zdjecie-rzezba-large.webp" data-gallery-item data-gallery-alt="Dwie uczestniczki pozują przy rzeźbie chrząszcza ze skrzypcami" data-gallery-caption="Wspólne zdjęcie przy rzeźbie" hidden></a>
+          <a href="images/meetings/twin-green-2026/historia-i-dziedzictwo-large.webp" data-gallery-item data-gallery-alt="Uczestnicy oglądają malowidła ścienne i wyposażenie zabytkowej świątyni" data-gallery-caption="Historia i dziedzictwo regionu" hidden></a>
+          <a href="images/meetings/twin-green-2026/prezentacja-twin-green-large.webp" data-gallery-item data-gallery-alt="Uczestnik z mikrofonem przemawia przy ekranie z logotypem Twin Green" data-gallery-caption="Prezentacja projektu Twin Green" hidden></a>
+          <a href="images/meetings/twin-green-2026/wystapienie-projektowe-large.webp" data-gallery-item data-gallery-alt="Prelegent czyta z kartki przy ekranie prezentacji Twin Green, a uczestnicy siedzą przy stołach" data-gallery-caption="Wystąpienie podczas spotkania projektowego" hidden></a>
+          <a href="images/meetings/twin-green-2026/czesc-artystyczna-large.webp" data-gallery-item data-gallery-alt="Uczestnicy przy długich stołach oglądają występ zespołu w strojach ludowych" data-gallery-caption="Część artystyczna spotkania" hidden></a>
+          <a href="images/meetings/twin-green-2026/zespol-ludowy-large.webp" data-gallery-item data-gallery-alt="Zespół śpiewa w czerwonych gorsetach i zielonych spódnicach przed uczestnikami spotkania" data-gallery-caption="Występ w strojach ludowych" hidden></a>
+          <a href="images/meetings/twin-green-2026/wspolne-spiewanie-large.webp" data-gallery-item data-gallery-alt="Śpiewające osoby w strojach ludowych stoją w półkolu obok uczestników spotkania" data-gallery-caption="Muzyczne spotkanie z lokalną tradycją" hidden></a>
+          <a href="images/meetings/twin-green-2026/zdjecie-grupowe-altana-large.webp" data-gallery-item data-gallery-alt="Duża grupa uczestników i gospodarzy pozuje przed drewnianą altaną" data-gallery-caption="Wspólne zdjęcie uczestników i gospodarzy" hidden></a>
+          <a href="images/meetings/twin-green-2026/uczestnicy-i-gospodarze-large.webp" data-gallery-item data-gallery-alt="Uczestnicy spotkania pozują z gospodarzami i zespołem w strojach ludowych przed altaną" data-gallery-caption="Uczestnicy i gospodarze spotkania" hidden></a>
+          <a href="images/meetings/twin-green-2026/zajecia-terenowe-large.webp" data-gallery-item data-gallery-alt="Uczestnicy obserwują pokaz przy metalowym urządzeniu na terenie otoczonym drzewami" data-gallery-caption="Pokaz podczas zajęć terenowych" hidden></a>
+          <a href="images/meetings/twin-green-2026/wspolne-zwiedzanie-large.webp" data-gallery-item data-gallery-alt="Grupa uczestników z plecakami rozmawia na słonecznym placu otoczonym zielenią" data-gallery-caption="Wspólne zwiedzanie i rozmowy" hidden></a>
+          <a href="images/meetings/twin-green-2026/spotkanie-przed-pawilonem-large.webp" data-gallery-item data-gallery-alt="Uczestnicy pozują do grupowego zdjęcia na trawniku przed oświetlonym pawilonem" data-gallery-caption="Pamiątkowe zdjęcie podczas spotkania" hidden></a>
+          <a href="images/meetings/twin-green-2026/pamiatkowe-zdjecie-grupy-large.webp" data-gallery-item data-gallery-alt="Grupa uczestników z zielonymi identyfikatorami pozuje przed pawilonem o zmierzchu" data-gallery-caption="Wspólne zdjęcie o zmierzchu" hidden></a>
+          <a href="images/meetings/twin-green-2026/wieczorne-spotkanie-large.webp" data-gallery-item data-gallery-alt="Uczestnicy stoją obok siebie na trawniku przed pawilonem podczas wieczornego spotkania" data-gallery-caption="Wieczorne spotkanie uczestników" hidden></a>
           <dialog class="gallery-lightbox" data-gallery-dialog aria-labelledby="gallery-twin-green-2026-title">
             <div class="gallery-lightbox__surface">
               <button class="gallery-lightbox__close" type="button" data-gallery-close aria-label="Zamknij galerię">×</button>
@@ -259,6 +296,69 @@
             </div>
           </dialog>
         </section><!-- gallery:twin-green-2026:end -->
+          </article>
+
+          <article class="news-entry" data-news-story="youth-for-europe-2026" aria-labelledby="youth-for-europe-title">
+            <div class="lead-story lead-story--youth">
+              <div class="lead-story__visual" aria-hidden="true">
+                <span class="story-number">02</span>
+                <div class="orbit orbit--one"></div>
+                <div class="orbit orbit--two"></div>
+                <p>YOUTH FOR<br>EUROPE</p>
+              </div>
+              <div class="lead-story__content">
+                <div class="story-meta">
+                  <span class="tag">Spotkanie młodzieży</span>
+                  <time datetime="2026-08">Sierpień 2026</time>
+                  <span>Zamość</span>
+                </div>
+                <h3 id="youth-for-europe-title">Youth for Europe w Zamościu</h3>
+                <p class="story-intro">Spotkania z cyklu Youth for Europe, które odbywają się co roku z udziałem przedstawicieli zaprzyjaźnionych organizacji z Braunfels, Bagnols-sur-Cèze, Carcaixent, Feltre, Newbury, Kiskunfélegyháza, Eeklo i Zamościa, są od lat stałym elementem ich współpracy.</p>
+                <p>Na tegoroczne spotkanie, które w pierwszym tygodniu sierpnia 2026 roku zorganizowali młodzi członkowie Stowarzyszenia Przyjaciół Miast Partnerskich Zamościa, przybyło dwudziestu młodych obywateli z siedmiu współpracujących z nami miast.</p>
+                <p>Uczestnicy spotkania każdego dnia przygotowywali wspólne posiłki z daniami charakterystycznymi dla kuchni poszczególnych krajów oraz brali udział w licznych zajęciach, dzięki którym mogli poznać atrakcje turystyczne oraz historię i tradycje Zamościa i regionu.</p>
+                <p>Kajakowy spływ na rzece Wieprz, paintball w ośrodku Paintball Kontra w Szewni Dolnej i nauka podstaw gry w golfa prowadzona przez członków Zamojskiego Klubu Golfowego dostarczyły wszystkim wiele sportowych emocji.</p>
+                <p>Nasi goście zapoznali się z tradycjami kulinarnymi regionu dzięki gościnności restauracji Skarbiec Wina, gdzie własnoręcznie przyrządzali lokalne dania pod okiem szefa kuchni, oraz doskonalili swoje taneczne umiejętności podczas warsztatów z tańca ludowego, które odbyły się w Zamojskiej Akademii Kultury dzięki życzliwości dyrektora Zamojskiego Domu Kultury.</p>
+                <p>Informacje o mieście i jego administracji zostały przekazane uczestnikom spotkania osobiście przez Prezydenta Miasta Zamość, pana Rafała Zwolaka, który przyjął całą grupę w zamojskim ratuszu.</p>
+                <p>Intensywny i urozmaicony program spotkania, sprawność jego organizatorów oraz życzliwość i wsparcie lokalnych instytucji sprawiły, że uczestnicy spotkania zgodnie ocenili je jako bardzo udane.</p>
+              </div>
+            </div>
+            <!-- gallery:youth-for-europe-2026:start -->
+        <section class="meeting-gallery" data-meeting-gallery="youth-for-europe-2026" aria-labelledby="gallery-youth-for-europe-2026-title">
+          <a class="meeting-gallery__teaser" href="images/meetings/youth-for-europe-2026/warsztaty-kulinarne-large.webp" data-gallery-item data-gallery-alt="Uczestnicy Youth for Europe wspólnie przygotowują dania przy długim stole podczas warsztatów kulinarnych" data-gallery-caption="Warsztaty kulinarne podczas Youth for Europe w Zamościu" aria-label="Otwórz galerię zdjęć: 8 zdjęć">
+            <span class="meeting-gallery__thumbnail">
+              <img src="images/meetings/youth-for-europe-2026/warsztaty-kulinarne-thumb.webp" width="640" height="426" loading="lazy" decoding="async" alt="Uczestnicy Youth for Europe wspólnie przygotowują dania przy długim stole podczas warsztatów kulinarnych">
+            </span>
+            <span class="meeting-gallery__summary">
+              <p class="eyebrow">Youth for Europe w obiektywie</p>
+              <h3 id="gallery-youth-for-europe-2026-title">Galeria zdjęć</h3>
+              <span class="meeting-gallery__count">8 zdjęć</span>
+              <strong class="meeting-gallery__action">Zobacz galerię <span aria-hidden="true">→</span></strong>
+            </span>
+          </a>
+          <a href="images/meetings/youth-for-europe-2026/nauka-golfa-large.webp" data-gallery-item data-gallery-alt="Uczestnicy spotkania ćwiczą uderzenia piłek kijami golfowymi na trawiastym terenie" data-gallery-caption="Nauka podstaw gry w golfa" hidden></a>
+          <a href="images/meetings/youth-for-europe-2026/paintball-grupa-large.webp" data-gallery-item data-gallery-alt="Grupowe zdjęcie uczestników Youth for Europe w strojach do paintballa na tle drzew" data-gallery-caption="Wspólne zdjęcie podczas zajęć paintballowych" hidden></a>
+          <a href="images/meetings/youth-for-europe-2026/paintball-uczestnicy-large.webp" data-gallery-item data-gallery-alt="Trzej uczestnicy spotkania pozują do czarno-białego zdjęcia w strojach maskujących do paintballa" data-gallery-caption="Uczestnicy podczas sportowej części spotkania" hidden></a>
+          <a href="images/meetings/youth-for-europe-2026/wspolne-gotowanie-large.webp" data-gallery-item data-gallery-alt="Uczestnik miesza zawartość dużego garnka, a pozostali obserwują przygotowanie dania" data-gallery-caption="Wspólne gotowanie i poznawanie lokalnej kuchni" hidden></a>
+          <a href="images/meetings/youth-for-europe-2026/przygotowanie-potraw-large.webp" data-gallery-item data-gallery-alt="Uczestnicy dodają składniki do garnka podczas warsztatów kulinarnych" data-gallery-caption="Przygotowanie potraw podczas warsztatów" hidden></a>
+          <a href="images/meetings/youth-for-europe-2026/degustacja-large.webp" data-gallery-item data-gallery-alt="Uczestnik nalewa różową zupę z dużego garnka do miseczki trzymanej przez uczestniczkę" data-gallery-caption="Degustacja wspólnie przygotowanego dania" hidden></a>
+          <a href="images/meetings/youth-for-europe-2026/przygotowanie-ciasta-large.webp" data-gallery-item data-gallery-alt="Uczestnicy warsztatów wyrabiają ciasto na drewnianych deskach przy wspólnym stole" data-gallery-caption="Praca z ciastem podczas warsztatów kulinarnych" hidden></a>
+          <dialog class="gallery-lightbox" data-gallery-dialog aria-labelledby="gallery-youth-for-europe-2026-title">
+            <div class="gallery-lightbox__surface">
+              <button class="gallery-lightbox__close" type="button" data-gallery-close aria-label="Zamknij galerię">×</button>
+              <figure>
+                <img data-gallery-image alt="">
+                <figcaption data-gallery-caption></figcaption>
+              </figure>
+              <div class="gallery-lightbox__controls">
+                <button type="button" data-gallery-previous aria-label="Poprzednie zdjęcie"><span aria-hidden="true">←</span></button>
+                <p data-gallery-status aria-live="polite"></p>
+                <button type="button" data-gallery-next aria-label="Następne zdjęcie"><span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </dialog>
+        </section><!-- gallery:youth-for-europe-2026:end -->
+          </article>
+          </div>
 
         </div>
       </section>

@@ -22,6 +22,7 @@ const safeId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ignoredHtmlDirectories = new Set([
   ".git",
   ".agents",
+  ".deploy-backups",
   "css",
   "dist",
   "docs",
@@ -62,7 +63,7 @@ function validateManifest(manifest, directoryName) {
     }
     requireText(photo.alt?.pl, `${label}.alt.pl`);
     requireText(photo.alt?.en, `${label}.alt.en`);
-    requireText(photo.credit, `${label}.credit`);
+    if (photo.credit !== undefined) requireText(photo.credit, `${label}.credit`);
     if (photo.caption !== undefined) {
       requireText(photo.caption?.pl, `${label}.caption.pl`);
       requireText(photo.caption?.en, `${label}.caption.en`);
@@ -402,6 +403,15 @@ function preparePreviewTransaction({ root, syncPaths, backupRoot }) {
     "js/gallery-lightbox.mjs",
     "js/partner-map-data.mjs",
     "js/partner-map.mjs",
+    "js/map-journey.mjs",
+    "js/europe-boundaries.geojson",
+    "images/site/hero-zamosc-640.webp",
+    "images/site/hero-zamosc-960.webp",
+    "images/site/hero-zamosc-1280.webp",
+    "images/site/hero-zamosc-1920.webp",
+    "favicon.ico",
+    "images/site/favicon-96.png",
+    "images/site/apple-touch-icon.png",
   ]) {
     const source = resolve(root, relativePath);
     if (existsSync(source)) files.push({ source, target: resolve(previewRoot, relativePath) });

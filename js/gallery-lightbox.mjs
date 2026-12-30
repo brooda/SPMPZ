@@ -7,7 +7,7 @@ export function initializeGallery(section) {
   const links = [...section.querySelectorAll("[data-gallery-item]")];
   const dialog = section.querySelector("[data-gallery-dialog]");
   const image = section.querySelector("[data-gallery-image]");
-  const caption = section.querySelector("[data-gallery-caption]");
+  const caption = section.querySelector("figcaption[data-gallery-caption]");
   const status = section.querySelector("[data-gallery-status]");
   const previous = section.querySelector("[data-gallery-previous]");
   const next = section.querySelector("[data-gallery-next]");

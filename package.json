@@ -5,9 +5,13 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
+    "check:live-seo": "node scripts/check-live-seo.mjs",
+    "build:seo": "node scripts/build-seo.mjs",
+    "build:images": "node scripts/optimize-site-images.mjs",
+    "build:favicons": "node scripts/build-favicons.mjs",
     "render:pages": "node scripts/render-pages.mjs",
     "build:galleries": "node scripts/build-galleries.mjs",
-    "package:ftp": "npm run build:galleries && node scripts/package-ftp.mjs"
+    "package:ftp": "npm run build:favicons && npm run build:seo && npm run build:images && npm run build:galleries && node scripts/package-ftp.mjs"
   },
   "dependencies": {
     "sharp": "0.35.4"

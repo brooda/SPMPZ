@@ -29,6 +29,9 @@ test("FTP package contains the public site but excludes local gallery sources an
     "english.html",
     "migration.pdf",
     ".htaccess",
+    "robots.txt",
+    "sitemap.xml",
+    "favicon.ico",
     "css/modern.css",
     "js/modern-site.mjs",
     "images/meetings/demo/photo.webp",
@@ -48,12 +51,15 @@ test("FTP package contains the public site but excludes local gallery sources an
   add(root, "dist/ftp/obsolete.txt", "obsolete");
   const result = packageSite({ root, output });
 
-  assert.equal(result.files, 10);
+  assert.equal(result.files, 13);
   for (const path of [
     "index.html",
     "english.html",
     "migration.pdf",
     ".htaccess",
+    "robots.txt",
+    "sitemap.xml",
+    "favicon.ico",
     "css/modern.css",
     "js/modern-site.mjs",
     "images/meetings/demo/photo.webp",

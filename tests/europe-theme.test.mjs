@@ -4,8 +4,6 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { resolveVariant, withVariant } from "../js/modern-site.mjs";
-
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const stylesheet = readFileSync(path.join(root, "css", "modern.css"), "utf8");
 
@@ -28,25 +26,23 @@ const contentPages = [
   "weaving.html",
 ];
 
-test("Europe is a valid optional theme while Zamość stays the default", () => {
-  assert.equal(resolveVariant("?variant=d", null), "d");
-  assert.equal(resolveVariant("", "d"), "d");
-  assert.equal(resolveVariant("", null), "c");
-  assert.equal(
-    new URL(withVariant("https://spmpz.test/index.html", "d")).searchParams.get("variant"),
-    "d",
-  );
-});
-
-test("every content page exposes the Europe theme switch", () => {
+test("every content page presents Europe without a theme switch", () => {
   for (const filename of contentPages) {
     const html = readFileSync(path.join(root, filename), "utf8");
-    assert.match(
-      html,
-      /<button id="variant-d" type="button" data-variant-choice="d" aria-pressed="false">D <span>(?:Europa|Europe)<\/span><\/button>/,
-      filename,
-    );
+    assert.match(html, /<html\s+lang="(?:pl|en)"\s+data-variant="d">/, filename);
+    assert.match(html, /<meta name="theme-color" content="#f8ecdf">/, filename);
+    assert.doesNotMatch(html, /variant-picker|data-variant-choice|id="variant-[a-d]"/, filename);
   }
+});
+
+test("Europe layers remain in document flow with a calmer mobile overlap", () => {
+  assert.match(stylesheet, /--stage-overlap:\s*clamp\(56px,\s*8vw,\s*110px\)/);
+  assert.match(stylesheet, /#main-content\s*\{[^}]*isolation:\s*isolate/s);
+  assert.match(
+    stylesheet,
+    /#main-content\s*>\s*:is\(\.section,[^)]*\.page-section[^)]*\)\s*\{[^}]*position:\s*relative[^}]*margin-top:\s*calc\(var\(--stage-overlap\)\s*\*\s*-1\)[^}]*border-radius:[^}]*box-shadow:/s,
+  );
+  assert.match(stylesheet, /@media\s*\(max-width:\s*680px\)[\s\S]*?--stage-overlap:\s*32px/);
 });
 
 function colorChannels(literal) {

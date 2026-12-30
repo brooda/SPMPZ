@@ -55,6 +55,20 @@ function manifest(photos) {
   };
 }
 
+test("gallery rebuild leaves deployment backups unchanged and out of the preview", async (t) => {
+  const root = createWorkspace(manifest([]));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const backup = resolve(root, ".deploy-backups/before-publish/index.html");
+  mkdirSync(dirname(backup), { recursive: true });
+  mkdirSync(resolve(root, "sites-preview/public/spmpz"), { recursive: true });
+  const original = '<html><body><!-- gallery:demo:start --><p>Archived original gallery</p><!-- gallery:demo:end --></body></html>';
+  writeFileSync(backup, original);
+  const { buildGalleries } = await import(builderUrl);
+  await buildGalleries({ root });
+  assert.equal(readFileSync(backup, "utf8"), original, "A rebuild must not rewrite a deployment snapshot");
+  assert.equal(existsSync(resolve(root, "sites-preview/public/spmpz/.deploy-backups")), false);
+});
+
 test("builds optimized bilingual gallery markup from local source photos", async (t) => {
   const root = createWorkspace(manifest([
     {
@@ -152,6 +166,20 @@ test("renders a compact teaser while keeping every photo available in the lightb
   assert.equal(existsSync(resolve(root, "images/meetings/demo/opening-thumb.webp")), true);
   assert.equal(existsSync(resolve(root, "images/meetings/demo/presentation-thumb.webp")), false);
   assert.equal(existsSync(resolve(root, "images/meetings/demo/discussion-thumb.webp")), false);
+});
+
+test("renders a caption without inventing an attribution when photo credit is omitted", async (t) => {
+  const root = createWorkspace(manifest([{
+    id: "opening",
+    source: "photo.jpg",
+    alt: { pl: "Uczestnicy warsztatów", en: "Workshop participants" },
+    caption: { pl: "Wspólne gotowanie", en: "Cooking together" },
+  }]));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const { buildGalleries } = await import(builderUrl);
+  await buildGalleries({ root });
+  assert.match(readFileSync(resolve(root, "index.html"), "utf8"), /data-gallery-caption="Wspólne gotowanie"/);
+  assert.match(readFileSync(resolve(root, "english.html"), "utf8"), /data-gallery-caption="Cooking together"/);
 });
 
 test("an empty photo list leaves no visible gallery section", async (t) => {

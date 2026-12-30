@@ -1,51 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  initializeSite,
-  isLocalHtmlLink,
-  resolveVariant,
-  withVariant,
-} from "../js/modern-site.mjs";
-
-test("query parameter wins over stored preference", () => {
-  assert.equal(resolveVariant("?variant=b", "a"), "b");
-  assert.equal(resolveVariant("?variant=a", "b"), "a");
-  assert.equal(resolveVariant("?variant=c", "a"), "c");
-});
-
-test("stored valid preference is used and invalid values fall back to Zamość", () => {
-  assert.equal(resolveVariant("", "b"), "b");
-  assert.equal(resolveVariant("", "c"), "c");
-  assert.equal(resolveVariant("", null), "c");
-  assert.equal(resolveVariant("?variant=orange", "orange"), "c");
-  assert.equal(resolveVariant("?variant=B", null), "c");
-});
-
-test("share URL preserves unrelated query values and the hash", () => {
-  assert.equal(
-    withVariant("https://example.org/?ref=mail#projekty", "b"),
-    "https://example.org/?ref=mail&variant=b#projekty",
-  );
-});
-
-test("only navigable local HTML pages inherit the visual variant", () => {
-  for (const href of ["about_pl.html", "projects_en.html#archive", "./english.html", "en/index.html?ref=old"])
-    assert.equal(isLocalHtmlLink(href), true, href);
-
-  for (const href of ["#projekty", "statute_pl.pdf", "mailto:kontakt@spmpz.zamosc.pl", "https://example.org/page.html", "//example.org/page.html"])
-    assert.equal(isLocalHtmlLink(href), false, href);
-});
-
-test("variant URL helper keeps page path and fragment", () => {
-  assert.equal(
-    withVariant("https://spmpz.test/about_en.html#mission", "b"),
-    "https://spmpz.test/about_en.html?variant=b#mission",
-  );
-  assert.equal(
-    withVariant("https://spmpz.test/about_en.html", "orange"),
-    "https://spmpz.test/about_en.html?variant=c",
-  );
-});
+import { initializeSite } from "../js/modern-site.mjs";
 
 class FakeElement {
   constructor(dataset = {}) {
@@ -73,14 +28,14 @@ class FakeElement {
   }
 }
 
-function buildPage({ search = "", stored = null } = {}) {
-  const root = new FakeElement();
+function buildPage() {
+  const root = new FakeElement({ variant: "c" });
   const classes = new Set();
-  root.classList = { add: (value) => classes.add(value), contains: (value) => classes.has(value) };
+  root.classList = {
+    add: (value) => classes.add(value),
+    contains: (value) => classes.has(value),
+  };
 
-  const buttonA = new FakeElement({ variantChoice: "a" });
-  const buttonB = new FakeElement({ variantChoice: "b" });
-  const buttonC = new FakeElement({ variantChoice: "c" });
   const navToggle = new FakeElement();
   navToggle.setAttribute("aria-expanded", "false");
   const header = new FakeElement();
@@ -88,8 +43,6 @@ function buildPage({ search = "", stored = null } = {}) {
   const nav = new FakeElement();
   nav.querySelectorAll = () => [menuLink];
   const theme = new FakeElement();
-  const projectLink = new FakeElement();
-  projectLink.setAttribute("href", "projects_pl.html#list");
   const documentListeners = new Map();
 
   const doc = {
@@ -104,9 +57,7 @@ function buildPage({ search = "", stored = null } = {}) {
     querySelector(selector) {
       return selector === 'meta[name="theme-color"]' ? theme : null;
     },
-    querySelectorAll(selector) {
-      if (selector === "[data-variant-choice]") return [buttonA, buttonB, buttonC];
-      if (selector === 'a[href]') return [projectLink];
+    querySelectorAll() {
       return [];
     },
     addEventListener(name, handler) {
@@ -117,85 +68,46 @@ function buildPage({ search = "", stored = null } = {}) {
     },
   };
 
-  const writes = [];
-  const history = [];
+  const storageCalls = [];
+  const historyCalls = [];
   const win = {
     location: {
-      search,
-      href: `https://example.org/${search}#aktualnosci`,
+      search: "?variant=a",
+      href: "https://example.org/index.html?variant=a#aktualnosci",
     },
     localStorage: {
-      getItem: () => stored,
-      setItem: (key, value) => writes.push([key, value]),
+      getItem: (key) => storageCalls.push(["get", key]),
+      setItem: (key, value) => storageCalls.push(["set", key, value]),
     },
     history: {
-      replaceState: (_state, _title, url) => history.push(url),
+      replaceState: (...args) => historyCalls.push(args),
     },
   };
 
   return {
-    buttonA,
-    buttonB,
-    buttonC,
     classes,
     doc,
     header,
-    history,
+    historyCalls,
     menuLink,
     navToggle,
-    projectLink,
     root,
+    storageCalls,
     theme,
     win,
-    writes,
   };
 }
 
-test("a theme selected from the URL survives opening a later page", () => {
-  const firstPage = buildPage({ search: "?variant=c", stored: "a" });
-  initializeSite(firstPage.doc, firstPage.win);
-
-  const persisted = firstPage.writes.at(-1)?.[1];
-  const nextPage = buildPage({ stored: persisted });
-  initializeSite(nextPage.doc, nextPage.win);
-
-  assert.equal(firstPage.projectLink.getAttribute("href"), "https://example.org/projects_pl.html?variant=c#list");
-  assert.equal(nextPage.root.dataset.variant, "c");
-});
-
-test("initializer applies query choice and keeps controls synchronized", () => {
-  const page = buildPage({ search: "?variant=b", stored: "a" });
+test("initializer always presents Europe and ignores legacy variant preferences", () => {
+  const page = buildPage();
 
   initializeSite(page.doc, page.win);
 
-  assert.equal(page.root.dataset.variant, "b");
-  assert.equal(page.buttonA.getAttribute("aria-pressed"), "false");
-  assert.equal(page.buttonB.getAttribute("aria-pressed"), "true");
-  assert.equal(page.theme.getAttribute("content"), "#e3eaf4");
+  assert.equal(page.root.dataset.variant, "d");
+  assert.equal(page.theme.getAttribute("content"), "#f8ecdf");
   assert.equal(page.classes.has("js"), true);
-});
-
-test("initializer uses the Zamość theme when no preference exists", () => {
-  const page = buildPage();
-
-  initializeSite(page.doc, page.win);
-
-  assert.equal(page.root.dataset.variant, "c");
-  assert.equal(page.buttonA.getAttribute("aria-pressed"), "false");
-  assert.equal(page.buttonC.getAttribute("aria-pressed"), "true");
-  assert.equal(page.theme.getAttribute("content"), "#f6e7cf");
-});
-
-test("explicit variant selection is stored and reflected in the URL", () => {
-  const page = buildPage();
-  initializeSite(page.doc, page.win);
-
-  page.buttonC.dispatch("click");
-
-  assert.equal(page.root.dataset.variant, "c");
-  assert.deepEqual(page.writes.at(-1), ["spmpz-variant", "c"]);
-  assert.equal(page.history.at(-1), "https://example.org/?variant=c#aktualnosci");
-  assert.equal(page.theme.getAttribute("content"), "#f6e7cf");
+  assert.deepEqual(page.storageCalls, []);
+  assert.deepEqual(page.historyCalls, []);
 });
 
 test("mobile navigation closes from an anchor and Escape", () => {
@@ -213,4 +125,59 @@ test("mobile navigation closes from an anchor and Escape", () => {
   page.doc.dispatch("keydown", { key: "Escape" });
   assert.equal(page.header.dataset.navOpen, "false");
   assert.equal(page.navToggle.getAttribute("aria-expanded"), "false");
+});
+
+function buildDepthPage({ mobile = false, reduced = false } = {}) {
+  const page = buildPage();
+  const styles = () => {
+    const values = new Map();
+    return { setProperty: (key, value) => values.set(key, value),
+      removeProperty: (key) => values.delete(key), getPropertyValue: (key) => values.get(key) ?? "" };
+  };
+  const hero = new EventTarget();
+  hero.style = styles();
+  const main = { style: styles() };
+  const win = new EventTarget();
+  Object.assign(win, { innerHeight: 800, innerWidth: mobile ? 390 : 1440, scrollY: 0 });
+  hero.getBoundingClientRect = () => ({ top: -win.scrollY, bottom: 600 - win.scrollY, height: 600 });
+  const motion = new EventTarget();
+  motion.matches = !reduced;
+  const pointer = new EventTarget();
+  pointer.matches = !mobile;
+  win.matchMedia = (query) => query.includes("min-width") ? pointer : motion;
+  const frames = new Map();
+  let nextFrame = 0;
+  win.requestAnimationFrame = (callback) => { frames.set(++nextFrame, callback); return nextFrame; };
+  win.cancelAnimationFrame = (id) => frames.delete(id);
+  const query = page.doc.querySelector.bind(page.doc);
+  page.doc.querySelector = (selector) => selector === ".hero" ? hero : selector === "#main-content" ? main : query(selector);
+  page.doc.defaultView = win;
+  const flush = () => { const pending = [...frames.values()]; frames.clear(); pending.forEach((callback) => callback()); };
+  return { ...page, hero, main, win, motion, frames, flush };
+}
+
+test("hero depth shares one frame for repeated scroll events", () => {
+  const page = buildDepthPage();
+  initializeSite(page.doc);
+  page.flush();
+  const initial = page.hero.style.getPropertyValue("--depth-photo");
+  page.win.scrollY = 300;
+  page.win.dispatchEvent(new Event("scroll"));
+  page.win.dispatchEvent(new Event("scroll"));
+  assert.equal(page.frames.size, 1);
+  page.flush();
+  assert.notEqual(page.hero.style.getPropertyValue("--depth-photo"), initial);
+});
+
+test("reduced motion cancels pending hero movement and clears its transforms", () => {
+  const page = buildDepthPage();
+  initializeSite(page.doc);
+  page.flush();
+  page.win.dispatchEvent(new Event("scroll"));
+  page.motion.matches = false;
+  page.motion.dispatchEvent(new Event("change"));
+  assert.equal(page.frames.size, 0);
+  assert.equal(page.hero.style.getPropertyValue("--depth-photo"), "");
+  page.win.dispatchEvent(new Event("scroll"));
+  assert.equal(page.frames.size, 0);
 });
