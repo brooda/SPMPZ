@@ -96,6 +96,27 @@ Ikona karty powstaje z `images/site/spmpz-logo.png`, bez zmiany samego logo: `fa
 
 Przed nadpisaniem serwerowego `.htaccess` odczytaj jego bieżącą wersję i zachowaj kopię poza publicznym katalogiem. Scal dodatkowe reguły hostingu; nie zastępuj ich w ciemno lokalnym plikiem. Do publikacji używaj `public_html` wskazanego przez panel dla domeny, po potwierdzeniu zgodności katalogu HTTPS.
 
+### Publikacja zmienionych plików (szyfrowany FTP)
+
+Hasła nie ma w repozytorium. Jest w pęku kluczy macOS jako hasło internetowe dla serwera i konta FTP. Adres serwera i nazwa konta są w panelu hostingu; repozytorium jest publiczne, więc nie wpisuj ich tutaj. Hasła nie wypisuj, nie zapisuj w plikach i nie podawaj w argumentach poleceń. Połączenie zawsze z `--ssl-reqd`:
+
+```bash
+SERWER='<adres serwera FTP>'
+KONTO='<nazwa konta FTP>'
+P=$(security find-internet-password -s "$SERWER" -a "$KONTO" -w)
+ftps() { printf 'user = "%s:%s"\n' "$KONTO" "$P" | curl -sS -K - --ssl-reqd "$@"; }
+R="ftp://$SERWER/<katalog public_html domeny>"
+
+ftps -o .deploy-backups/<data-opis>/index.html "$R/index.html"  # kopia pliku z serwera
+ftps -T dist/ftp/index.html "$R/index.html"                     # wysłanie jednego pliku
+unset P
+```
+
+1. Zbuduj paczkę i uruchom testy.
+2. Pobierz z serwera kopię każdego nadpisywanego pliku do `.deploy-backups/` (katalog jest poza Gitem). Jeśli plik na serwerze różni się od ostatnio opublikowanej wersji, nie nadpisuj go bez wyjaśnienia.
+3. Wyślij tylko zmienione pliki: najpierw obrazy, potem CSS i JS, na końcu HTML. Bez usuwania i synchronizacji całego katalogu. Po zmianie CSS podbij `?v=` w obu stronach głównych, bo hosting pozwala przechowywać CSS w pamięci przeglądarki przez 7 dni.
+4. Sprawdź stronę na żywo po polsku i po angielsku. W razie problemu odeślij kopię.
+
 Uruchom `npm test` i `git diff --check`. Na macOS test integracyjny uruchamia odizolowany Apache i sprawdza przekierowania, kodowanie adresów, kompresję i brak pętli. Na innych platformach bez tych modułów ten test jest pomijany. Hosting używa LiteSpeed, więc testy publicznych adresów po publikacji pozostają obowiązkowe.
 
 Po publikacji uruchom `npm run check:live-seo`. To osobna, tylko odczytowa kontrola produkcji: porównuje 16 HTML i 9 zasobów ze źródłami, sprawdza przekierowania HTTP/www i aliasy, zachowanie znaków zakodowanych w adresach, gzip, MIME oraz rzeczywisty 404. Nie uruchamia się automatycznie w testach offline i nie jest pomiarem pozycji Google ani Core Web Vitals.

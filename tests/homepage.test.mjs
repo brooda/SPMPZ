@@ -53,7 +53,7 @@ test("homepage exposes the agreed sections and current lead story", () => {
   }
 });
 
-test("news presents the two current meetings without mixing in the project archive", () => {
+test("news presents the current meetings and the project summary without mixing in the project archive", () => {
   for (const [document, label] of [
     [html, "Polish"],
     [englishHtml, "English"],
@@ -61,17 +61,39 @@ test("news presents the two current meetings without mixing in the project archi
     const news = section(document, "aktualnosci", "partnerzy");
     assert.match(news, /Twin Green/i, `${label} news is missing Twin Green`);
     const articles = [...news.matchAll(/<article\b[^>]*data-news-story="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
-    assert.deepEqual(articles.map(match => match[1]), ["twin-green-2026", "youth-for-europe-2026"]);
-    assert.match(articles[0][2], /gallery:twin-green-2026:start/);
-    assert.match(articles[1][2], /Youth for Europe/);
-    assert.match(articles[1][2], /datetime="2026-08"/);
-    assert.match(articles[1][2], /gallery:youth-for-europe-2026:start/);
-    assert.doesNotMatch(articles[1][2], /gallery:twin-green|kronikatygodnia|zamojska\.pl/);
+    assert.deepEqual(articles.map(match => match[1]), ["twin-green-summary-2026", "twin-green-2026", "youth-for-europe-2026"]);
+    assert.deepEqual(articles.map(match => match[2].match(/class="(?:story-|year-summary__)number"[^>]*>(\d\d)</)?.[1]), ["01", "02", "03"]);
+    assert.match(articles[1][2], /gallery:twin-green-2026:start/);
+    assert.match(articles[2][2], /Youth for Europe/);
+    assert.match(articles[2][2], /datetime="2026-08"/);
+    assert.match(articles[2][2], /gallery:youth-for-europe-2026:start/);
+    assert.doesNotMatch(articles[2][2], /gallery:twin-green|kronikatygodnia|zamojska\.pl/);
     assert.doesNotMatch(
       news,
       /archive-stream|report_22\/report\.pdf|migration_project_|projects_history_/i,
       `${label} news mixes current and earlier work`,
     );
+  }
+});
+
+test("Twin Green year summary leads the news with logos, statistics and a stable anchor", () => {
+  for (const [document, title, facts] of [
+    [html, "Projekt Twin Green – podsumowanie roku", ["Partnerschaftsring Braunfels e.V.", "11–15 czerwca 2026", "89 osób z 7 krajów (51 kobiet, 38 mężczyzn)", "20–24 sierpnia 2026", "77 osób z 6 krajów"]],
+    [englishHtml, "The Twin Green project – a review of the year", ["Partnerschaftsring Braunfels e.V.", "11–15 June 2026", "89 people from 7 countries (51 women, 38 men)", "20–24 August 2026", "77 people from 6 countries"]],
+  ]) {
+    assert.equal([...document.matchAll(/id="twin-green-2026"/g)].length, 1, "The shareable anchor must be unique");
+    const article = document.match(/<article\b[^>]*id="twin-green-2026"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    assert.ok(article?.includes(title));
+    for (const fact of facts) assert.ok(article.includes(fact), `Missing fact: ${fact}`);
+    for (const logo of ["funded-by-the-eu.png", "twin-green-zamosc.webp"]) {
+      assert.ok(article.includes(`images/projects/twin-green/${logo}`));
+      assert.ok(existsSync(resolve(root, `images/projects/twin-green/${logo}`)));
+    }
+    const totals = [...article.matchAll(/<ul class="year-summary__countries"[^>]*>([\s\S]*?)<\/ul>/g)]
+      .map(([, list]) => [...list.matchAll(/<strong>(\d+)<\/strong>/g)].reduce((sum, [, count]) => sum + Number(count), 0));
+    assert.deepEqual(totals, [89, 77]);
+    assert.match(article, /<a class="year-summary__more" href="https:\/\/www\.twintowns\.eu\/twingreen\/" target="_blank" rel="noopener noreferrer">/);
+    assert.doesNotMatch(article, /\.pdf/);
   }
 });
 
@@ -85,6 +107,35 @@ test("Youth for Europe preserves the complete supplied account in Polish and Eng
     for (const phrase of phrases) assert.ok(article.includes(phrase), `Missing detail: ${phrase}`);
     assert.doesNotMatch(article, /spotkania,,|bieżącego roku/);
     assert.equal([...article.matchAll(/<p(?: class="story-intro")?>/g)].length, 8, "Banner and all seven account paragraphs remain available");
+  }
+});
+
+test("Youth for Europe lists every partner organisation and links only those with a working site", () => {
+  const linked = [
+    ["Comité des Jumelages de Bagnols-sur-Cèze", "https://jumelagesbagnols.wixsite.com/jumelages/accueil"],
+    ["Partnerschaftsring der Stadt Braunfels", "https://www.partnerschaftsring-braunfels.de/"],
+    ["Associació Municipal d’Agermanament de Carcaixent", "https://www.facebook.com/Associaci%C3%B3-Municipal-dAgermanament-de-Carcaixent-115559442115602"],
+    ["Comité voor Internationale Samenwerking (CIS Eeklo)", "https://www.facebook.com/CISEeklo/"],
+    ["Newbury Twin Town Association", "https://www.facebook.com/p/Newbury-Twin-Town-Association-100067586764467/"],
+    ["Comitato comunale per i Gemellaggi di Feltre", "https://www.twintowns.eu/feltre/"],
+    ["Testvérvárosi Egyesület Kiskunfélegyháza", "https://www.twintowns.eu/kiskunfelegyhaza/"],
+  ];
+  const plain = ["Stowarzyszenie Przyjaciół Miast Partnerskich Zamościa"];
+
+  for (const document of [html, englishHtml]) {
+    const list = document.match(/<div class="organisation-list" data-partner-organisations>([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(list, "Missing partner organisation list");
+    const items = [...list.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(match => match[1]);
+    assert.equal(items.length, 8);
+    for (const [name, url] of linked) {
+      const item = items.find(value => value.includes(`>${name}</strong>`));
+      assert.ok(item?.includes(`<a href="${url}" target="_blank" rel="noopener noreferrer">`), `Wrong link: ${name}`);
+    }
+    for (const name of plain) {
+      const item = items.find(value => value.includes(`>${name}</strong>`));
+      assert.ok(item, `Missing organisation: ${name}`);
+      assert.doesNotMatch(item, /<a\b/);
+    }
   }
 });
 

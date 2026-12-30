@@ -1872,6 +1872,295 @@ h3 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.year-summary {
+  overflow: hidden;
+  border: 2px solid #176b4d;
+  border-radius: var(--md-sys-shape-corner-large);
+  background: var(--md-sys-color-surface-container-low);
+}
+
+.news-grid .year-summary[id] {
+  scroll-margin-top: 16px;
+}
+
+.year-summary__header {
+  padding: clamp(24px, 3vw, 36px) clamp(18px, 2.6vw, 32px);
+  background: #0e5c40;
+  color: #fff;
+}
+
+.year-summary__header h3 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.55rem, 2.25vw, 2rem);
+}
+
+.year-summary__number {
+  display: block;
+  margin-bottom: var(--md-sys-spacing-3);
+  font-family: var(--font-headline);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.year-summary__tag {
+  margin: 0 0 var(--md-sys-spacing-2);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.year-summary__logos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px clamp(18px, 2.6vw, 32px);
+  background: #fff;
+}
+
+.year-summary__logos img {
+  height: auto;
+  object-fit: contain;
+}
+
+.year-summary__funder {
+  width: min(66%, 340px);
+}
+
+.year-summary__project {
+  width: min(27%, 140px);
+}
+
+.year-summary__content {
+  padding: clamp(20px, 2.6vw, 32px) clamp(18px, 2.6vw, 32px);
+}
+
+.year-summary__event {
+  margin-top: var(--md-sys-spacing-6);
+  padding-top: var(--md-sys-spacing-6);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.year-summary__event h4 {
+  margin: 0 0 var(--md-sys-spacing-2);
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.year-summary__original {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.85rem;
+}
+
+.year-summary__event dl {
+  display: grid;
+  gap: var(--md-sys-spacing-2);
+  margin: var(--md-sys-spacing-4) 0;
+}
+
+.year-summary__event dl div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--md-sys-spacing-3);
+}
+
+.year-summary__event dt {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.year-summary__event dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.year-summary__more {
+  position: relative;
+  display: inline-block;
+  margin-top: var(--md-sys-spacing-6);
+  padding: 14px 24px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: #0e5c40;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.year-summary__more:hover {
+  background: #176b4d;
+  text-decoration: underline;
+}
+
+.year-summary__countries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-sys-spacing-2);
+  margin: 0 0 var(--md-sys-spacing-4);
+  padding: 0;
+  list-style: none;
+}
+
+.year-summary__countries li {
+  padding: 5px 11px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 680px) {
+  .year-summary__logos {
+    flex-direction: column;
+  }
+
+  .year-summary__funder {
+    width: min(100%, 290px);
+  }
+
+  .year-summary__project {
+    width: 132px;
+  }
+}
+
+@media (min-width: 921px) {
+  .news-grid {
+    row-gap: clamp(48px, 5vw, 80px);
+  }
+
+  .news-grid .year-summary {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .year-summary__header {
+    display: grid;
+    align-content: center;
+    padding: clamp(36px, 4vw, 60px);
+  }
+
+  .year-summary__header h3 {
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+    line-height: 1.08;
+  }
+
+  .year-summary__logos {
+    justify-content: center;
+    gap: 28px;
+    padding: 28px;
+  }
+
+  .year-summary__funder {
+    width: min(65%, 410px);
+  }
+
+  .year-summary__project {
+    width: min(29%, 200px);
+  }
+
+  .year-summary__content {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(40px, 5vw, 80px);
+    padding: clamp(36px, 4vw, 60px);
+  }
+
+  .year-summary__more {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .year-summary__content > p {
+    grid-column: 2;
+    font-size: 1.08rem;
+  }
+
+  .year-summary__content > p:first-child {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+}
+
+.organisation-list {
+  margin-top: var(--md-sys-spacing-8);
+}
+
+.organisation-list h4 {
+  margin: 0 0 var(--md-sys-spacing-2);
+  font-size: 1rem;
+}
+
+.organisation-list ul {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  list-style: none;
+}
+
+.organisation-list li {
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.organisation-list a,
+.organisation-list__plain {
+  display: grid;
+  min-height: 48px;
+  align-items: center;
+  padding: var(--md-sys-spacing-2) 0;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  gap: var(--md-sys-spacing-3);
+  color: var(--md-sys-color-on-surface);
+  text-decoration: none;
+}
+
+.organisation-list__code,
+.organisation-list__arrow {
+  color: var(--md-sys-color-primary);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.organisation-list__text strong,
+.organisation-list__text small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.organisation-list__text strong {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.organisation-list__text small {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.year-summary__more .visually-hidden,
+.organisation-list .visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.organisation-list li {
+  position: relative;
+}
+
+.organisation-list a:hover {
+  background: color-mix(in srgb, var(--md-sys-color-primary-container) 46%, transparent);
+}
+
+.organisation-list a strong {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 @media (max-width: 920px) {
   .news-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1881,6 +2170,11 @@ h3 {
   .news-entry + .news-entry {
     padding-top: 40px;
     border-top: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  .news-grid .year-summary {
+    padding-top: 0;
+    border-top: 2px solid #176b4d;
   }
 }
 
