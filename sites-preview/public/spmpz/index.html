@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="pl" data-variant="d">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8ecdf">
+    <meta name="description" content="Poznaj SPMPZ: stowarzyszenie łączące mieszkańców Zamościa i europejskich miast przez spotkania, wymiany i wspólne projekty. Sprawdź nasze działania.">
+    <title>Stowarzyszenie Przyjaciół Miast Partnerskich Zamościa</title>
+    <link rel="stylesheet" href="css/modern.css?v=20261230-event-sheets">
+    <script type="module" src="js/modern-site.mjs?v=20260911-youth-gallery"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script type="module" src="js/partner-map.mjs"></script>
+    <!-- spmpz-seo:start -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" sizes="96x96" href="images/site/favicon-96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/site/apple-touch-icon.png">
+    <link rel="canonical" href="https://spmpz.zamosc.pl/">
+    <link rel="alternate" hreflang="pl" href="https://spmpz.zamosc.pl/">
+    <link rel="alternate" hreflang="en" href="https://spmpz.zamosc.pl/english.html">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SPMPZ">
+    <meta property="og:locale" content="pl_PL">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta property="og:url" content="https://spmpz.zamosc.pl/">
+    <meta property="og:title" content="Stowarzyszenie Przyjaciół Miast Partnerskich Zamościa">
+    <meta property="og:description" content="Poznaj SPMPZ: stowarzyszenie łączące mieszkańców Zamościa i europejskich miast przez spotkania, wymiany i wspólne projekty. Sprawdź nasze działania.">
+    <meta property="og:image" content="https://spmpz.zamosc.pl/images/site/hero-zamosc.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Stowarzyszenie Przyjaciół Miast Partnerskich Zamościa">
+    <meta name="twitter:description" content="Poznaj SPMPZ: stowarzyszenie łączące mieszkańców Zamościa i europejskich miast przez spotkania, wymiany i wspólne projekty. Sprawdź nasze działania.">
+    <meta name="twitter:image" content="https://spmpz.zamosc.pl/images/site/hero-zamosc.jpg">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://spmpz.zamosc.pl/#organization","name":"Stowarzyszenie Przyjaciół Miast Partnerskich Zamościa","alternateName":"SPMPZ","url":"https://spmpz.zamosc.pl/","logo":"https://spmpz.zamosc.pl/images/site/spmpz-logo.png"},{"@type":"WebSite","@id":"https://spmpz.zamosc.pl/#website","url":"https://spmpz.zamosc.pl/","name":"SPMPZ","alternateName":"Stowarzyszenie Przyjaciół Miast Partnerskich Zamościa","inLanguage":["pl","en"],"publisher":{"@id":"https://spmpz.zamosc.pl/#organization"}}]}</script>
+    <!-- spmpz-seo:end -->
+  </head>
+  <body data-page="home">
+    <div class="page-top" id="top" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content">Przejdź do treści</a>
+
+    <header class="site-header" id="site-header">
+      <div class="site-header__inner shell">
+        <a class="brand" href="#top" aria-label="SPMPZ — strona główna">
+          <img class="brand__mark" src="images/site/spmpz-logo.png" width="192" height="172" alt="">
+          <span class="brand__name">
+            <strong>SPMPZ</strong>
+            <span>Przyjaciele miast partnerskich Zamościa</span>
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <span class="nav-toggle__label">Menu</span>
+          <span class="nav-toggle__icon" aria-hidden="true"></span>
+        </button>
+
+        <nav class="primary-nav" id="primary-navigation" aria-label="Główna nawigacja">
+          <ul>
+            <li><a href="#aktualnosci">Aktualności</a></li>
+            <li><a href="#partnerzy">Partnerzy</a></li>
+            <li><a href="#projekty">Projekty</a></li>
+            <li><a href="#o-nas">O nas</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-tools">
+          <a class="language-link" href="english.html" lang="en" hreflang="en">EN</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__inner shell">
+          <div class="hero__copy">
+            <p class="eyebrow">Zamość · Europa · od 2003 roku</p>
+            <h1 class="hero-title--compact" id="hero-title">Zamość bliżej Europy.<br>Europa bliżej Zamościa.</h1>
+            <p class="hero__lead">
+              Łączymy mieszkańców ponad granicami. Organizujemy spotkania, wymiany i projekty,
+              dzięki którym partnerskie miasta stają się prawdziwymi sąsiadami.
+            </p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#aktualnosci">Zobacz, co robimy</a>
+              <a class="button button--quiet" href="#dolacz">Dołącz do nas <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <figure class="hero__media image-frame">
+            <img
+              src="images/site/hero-zamosc-1280.webp"
+              srcset="images/site/hero-zamosc-640.webp 640w, images/site/hero-zamosc-960.webp 960w, images/site/hero-zamosc-1280.webp 1280w, images/site/hero-zamosc-1920.webp 1920w"
+              sizes="(max-width: 920px) 100vw, (max-width: 1280px) 50vw, 590px"
+              fetchpriority="high"
+              width="1920"
+              height="1280"
+              alt="Ratusz i Rynek Wielki w Zamościu"
+            >
+            <figcaption>
+              <span>Zamość</span>
+              <span>miasto światowego dziedzictwa UNESCO</span>
+            </figcaption>
+          </figure>
+
+          <dl class="hero__facts" aria-label="Stowarzyszenie w liczbach">
+            <div>
+              <dt>2003</dt>
+              <dd>rok powstania</dd>
+            </div>
+            <div>
+              <dt>8</dt>
+              <dd>zaprzyjaźnionych organizacji</dd>
+            </div>
+            <div>
+              <dt>1</dt>
+              <dd>wspólna Europa mieszkańców</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="news section" id="aktualnosci" aria-labelledby="news-title">
+        <div class="shell">
+          <header class="section-heading">
+            <div>
+              <p class="eyebrow">Dzieje się teraz</p>
+              <h2 id="news-title">Aktualności</h2>
+            </div>
+            <p>
+              Najnowsze spotkania, rozmowy i rezultaty współpracy między mieszkańcami
+              partnerskich miast.
+            </p>
+          </header>
+
+          <div class="news-grid">
+          <article class="news-entry year-summary" id="twin-green-2026" data-news-story="twin-green-summary-2026" aria-labelledby="twin-green-summary-title">
+            <header class="year-summary__header">
+              <span class="year-summary__number" aria-hidden="true">01</span>
+              <p class="year-summary__tag">Podsumowanie roku · 2026</p>
+              <h3 id="twin-green-summary-title">Projekt Twin Green – podsumowanie roku</h3>
+            </header>
+            <div class="year-summary__logos" role="group" aria-label="Logotypy projektu">
+              <img class="year-summary__funder" src="images/projects/twin-green/funded-by-the-eu.png" width="410" height="133" alt="Dofinansowane przez Unię Europejską (Funded by the European Union)">
+              <img class="year-summary__project" src="images/projects/twin-green/twin-green-zamosc.webp" width="520" height="586" alt="Twin-Green Network Project, Zamość, 20–24 sierpnia 2026">
+            </div>
+            <div class="year-summary__content">
+              <p>Wraz z końcem roku 2026 dotarliśmy do półmetka realizacji koordynowanego przez nasze stowarzyszenie projektu, którego skrócona, ale wiele mówiąca nazwa brzmi Twin Green. Razem z innymi beneficjentami projektu finansowanego ze środków Unii Europejskiej za pośrednictwem programu CERV zajmowaliśmy się szeroko pojętymi zagadnieniami oszczędzania energii, produkcji energii odnawialnej oraz wykorzystania produktów odpadowych zgodnie z założeniami gospodarki zamkniętej.</p>
+              <p>Gospodarzami pierwszego spotkania, które odbyło się w czerwcu 2026 roku w Braunfels, byli nasi partnerzy z organizacji Partnerschaftsring Braunfels e.V., natomiast pod koniec sierpnia nasze stowarzyszenie gościło partnerów z Niemiec, Węgier, Belgii, Hiszpanii i Włoch.</p>
+              <p>Poniżej zamieszczamy nieco statystyki i krótki opis obydwu spotkań.</p>
+              <section class="event-sheet" aria-labelledby="twin-green-braunfels-title">
+                <table>
+                  <caption>
+                    <h4 id="twin-green-braunfels-title"><span lang="en">Event Description Sheet</span> <span class="event-sheet__note">karta opisu wydarzenia</span></h4>
+                    <p>Wydarzenie 1 · Braunfels, Niemcy</p>
+                  </caption>
+                  <colgroup><col class="event-sheet__labels"><col></colgroup>
+                  <tbody>
+                    <tr><th class="event-sheet__group" colspan="2" scope="rowgroup">Projekt 101249598</th></tr>
+                    <tr><th scope="row">Uczestnik projektu (partner)</th><td>4. PARTNERSCHAFTSRING BRAUNFELS EV (PRB)</td></tr>
+                    <tr><th scope="row">Numer PIC</th><td>948138335</td></tr>
+                    <tr><th scope="row">Nazwa i akronim projektu</th><td>Gospodarka o obiegu zamkniętym i zielona transformacja: wzmacnianie społeczności lokalnych poprzez zrównoważone innowacje — TWIN-GREEN</td></tr>
+                  </tbody>
+                  <tbody>
+                    <tr><th class="event-sheet__group" colspan="2" scope="rowgroup">Opis wydarzenia</th></tr>
+                    <tr><th scope="row">Numer wydarzenia</th><td>1</td></tr>
+                    <tr><th scope="row">Nazwa wydarzenia</th><td>Przeciwdziałanie zmianom klimatu: siła lokalnych działań</td></tr>
+                    <tr><th scope="row">Typ</th><td>INNE (konferencja z wizytami terenowymi)</td></tr>
+                    <tr><th scope="row">Stacjonarnie/online</th><td>stacjonarnie</td></tr>
+                    <tr><th scope="row">Miejsce</th><td>Niemcy, Braunfels</td></tr>
+                    <tr><th scope="row">Daty</th><td>od 11 do 15 czerwca 2026</td></tr>
+                    <tr><th scope="row">Strona internetowa (jeśli jest)</th><td><span aria-hidden="true">—</span><span class="visually-hidden">nie podano</span></td></tr>
+                  </tbody>
+                  <tbody class="event-sheet__participants">
+                    <tr><th class="event-sheet__group" colspan="2" scope="rowgroup">Uczestnicy</th></tr>
+                    <tr><th scope="row">Kobiety</th><td>51</td></tr>
+                    <tr><th scope="row">Mężczyźni</th><td>38</td></tr>
+                    <tr><th scope="row">Osoby niebinarne</th><td>0</td></tr>
+                    <tr><th scope="row">Z kraju 1: Polska</th><td>6</td></tr>
+                    <tr><th scope="row">Z kraju 2: Hiszpania</th><td>4</td></tr>
+                    <tr><th scope="row">Z kraju 3: Włochy</th><td>15</td></tr>
+                    <tr><th scope="row">Z kraju 4: Niemcy</th><td>53</td></tr>
+                    <tr><th scope="row">Z kraju 5: Węgry</th><td>3</td></tr>
+                    <tr><th scope="row">Z kraju 6: Belgia</th><td>4</td></tr>
+                    <tr><th scope="row">Z kraju 7: Wielka Brytania</th><td>4</td></tr>
+                    <tr><th scope="row">Łączna liczba uczestników</th><td>89</td></tr>
+                    <tr><th scope="row">Łączna liczba krajów</th><td>7</td></tr>
+                  </tbody>
+                  <tbody>
+                    <tr><th class="event-sheet__group" colspan="2" scope="rowgroup">Opis</th></tr>
+                    <tr><td class="event-sheet__description" colspan="2"><div>
+                      <p>Wydarzenie poświęcono praktycznym rozwiązaniom stosowanym w mieście Braunfels i jego okolicach w zakresie produkcji czystej energii, ograniczania emisji oraz radzenia sobie ze społecznymi aspektami transformacji energetycznej.</p>
+                      <p>Ponieważ było to pierwsze spotkanie w ramach projektu, konferencję otworzył partner koordynujący, który przedstawił założenia projektu publiczności złożonej z przedstawicieli organizacji partnerskich, członków rodzin goszczących uczestników oraz przedstawicieli lokalnych władz. Przybyłe grupy również przedstawiły swoją rolę w projekcie oraz działania, które już podjęły lub zamierzały podjąć. Każdy zespół zilustrował swoje wystąpienie prezentacjami i pokazami slajdów oraz odpowiedział na pytania publiczności. Kolejnym ważnym elementem były wystąpienia i prezentacje specjalistów reprezentujących lokalne firmy (np. współwłaściciela farmy słonecznej), służby leśne oraz lokalnych mieszkańców, którzy przedstawili przykłady swoich działań i wyzwania, przed którymi stoją, w tym problemy administracyjne, prawne, finansowe i społeczne.</p>
+                      <p>Uczestnicy odwiedzili także gminę Ulrichstein, gdzie spotkali się z burmistrzem i innymi przedstawicielami lokalnych władz, którzy zaprezentowali lokalne rozwiązania dotyczące produkcji energii wiatrowej. Następnie odbyła się wizyta w jednej z lokalnych farm słonecznych oraz na farmie wiatrowej w Hoherodskopf, gdzie uczestnicy mogli zobaczyć, jak działa od wewnątrz wiatrak wytwarzający energię, i porozmawiać ze specjalistą w tej dziedzinie.</p>
+                      <p>Wydarzenie przyniosło oczekiwane rezultaty i umożliwiło uczestnikom szerzenie nowo zdobytej wiedzy w swoich społecznościach lokalnych.</p>
+                    </div></td></tr>
+                  </tbody>
+                </table>
+              </section>
+              <section class="event-sheet" aria-labelledby="twin-green-zamosc-title">
+                <table>
+                  <caption>
+                    <h4 id="twin-green-zamosc-title"><span lang="en">Event Description Sheet</span> <span class="event-sheet__note">karta opisu wydarzenia</span></h4>
+                    <p>Wydarzenie 2 · Zamość, Polska</p>
+                  </caption>
+                  <colgroup><col class="event-sheet__labels"><col></colgroup>
+                  <tbody>
+                    <tr><th class="event-sheet__group" colspan="2" scope="rowgroup">Projekt (TWIN-GREEN)</th></tr>
+                    <tr><th scope="row">Uczestnik projektu (partner)</th><td>1. Stowarzyszenie Przyjaciół Miast Partnerskich Zamościa (SPMPZ)</td></tr>
+                    <tr><th scope="row">Numer PIC</th><td>868552939</td></tr>
+                    <tr><th scope="row">Nazwa i akronim projektu</th><td>Gospodarka o obiegu zamkniętym i zielona transformacja: wzmacnianie społeczności lokalnych poprzez zrównoważone innowacje — TWIN-GREEN</td></tr>
+                  </tbody>
+                  <tbody>
+                    <tr><th class="event-sheet__group" colspan="2" scope="rowgroup">Opis wydarzenia</th></tr>
+                    <tr><th scope="row">Numer wydarzenia</th><td>2</td></tr>
+                    <tr><th scope="row">Nazwa wydarzenia</th><td>Energia wiatrowa i słoneczna oraz termoizolacja budynków</td></tr>
+                    <tr><th scope="row">Typ</th><td>Konferencja z wizytami terenowymi</td></tr>
+                    <tr><th scope="row">Stacjonarnie/online</th><td>stacjonarnie</td></tr>
+                    <tr><th scope="row">Miejsce</th><td>Polska, Zamość</td></tr>
+                    <tr><th scope="row">Daty</th><td>od 20 do 24 sierpnia 2026</td></tr>
+                    <tr><th scope="row">Strona internetowa (jeśli jest)</th><td><a href="https://spmpz.zamosc.pl/">https://spmpz.zamosc.pl</a></td></tr>
+                  </tbody>
+                  <tbody class="event-sheet__participants">
+                    <tr><th class="event-sheet__group" colspan="2" scope="rowgroup">Uczestnicy</th></tr>
+                    <tr><th scope="row">Kobiety</th><td>47</td></tr>
+                    <tr><th scope="row">Mężczyźni</th><td>34</td></tr>
+                    <tr><th scope="row">Osoby niebinarne</th><td>0</td></tr>
+                    <tr><th scope="row">Z Polski</th><td>52</td></tr>
+                    <tr><th scope="row">Niemcy</th><td>6</td></tr>
+                    <tr><th scope="row">Hiszpania</th><td>4</td></tr>
+                    <tr><th scope="row">Włochy</th><td>6</td></tr>
+                    <tr><th scope="row">Węgry</th><td>4</td></tr>
+                    <tr><th scope="row">Belgia</th><td>5</td></tr>
+                    <tr><th scope="row">Łączna liczba uczestników</th><td>77</td></tr>
+                    <tr><th scope="row">Łączna liczba krajów</th><td>6</td></tr>
+                  </tbody>
+                  <tbody>
+                    <tr><th class="event-sheet__group" colspan="2" scope="rowgroup">Opis</th></tr>
+                    <tr><td class="event-sheet__description" colspan="2"><div>
+                      <p>Wydarzenie składało się z części konferencyjnej i wizyt terenowych. Zagraniczni uczestnicy byli goszczeni w prywatnych domach w Zamościu i okolicznych wsiach, co przyczyniło się do lepszej integracji wszystkich uczestników i było dla gości dobrą okazją do poznania realiów codziennego życia w regionie.</p>
+                      <p>Grupami docelowymi byli członkowie organizacji uczestniczących w projekcie, goszczące polskie rodziny, władze miasta Zamość, władze gminy Zamość, kadra kierownicza lokalnego przedsiębiorstwa oczyszczania ścieków i miejskiego zakładu recyklingu, a także prywatne firmy działające w dziedzinie produkcji czystej energii.</p>
+                      <p>Wystąpienia i prezentacje odbyły się w trzech miejscach (Zamojska Akademia Kultury, Centrum Geoturystyczne w Lipsku Polesiu oraz Ośrodek Edukacyjno-Muzealny Roztoczańskiego Parku Narodowego w Zwierzyńcu).</p>
+                      <p>Prelegenci skupili się na zagadnieniach produkcji zielonej energii oraz działaniach podejmowanych w celu zmniejszenia zapotrzebowania na energię, w tym na termomodernizacji budynków i wykorzystaniu produktów odpadowych do wytwarzania energii.</p>
+                      <p>Prelegentami byli specjaliści reprezentujący władze lokalne samego miasta i jego okolic, a także przedsiębiorstwa komunalne (przedsiębiorstwo oczyszczania ścieków, przedsiębiorstwo recyklingu odpadów) oraz specjaliści pracujący w prywatnych firmach działających w obszarze zielonej transformacji energetycznej.</p>
+                      <p>Tematyka obejmowała zagadnienia związane z technicznymi, środowiskowymi, ekonomicznymi i społecznymi aspektami inwestycji w farmę fotowoltaiczną na terenie gminy Zamość, które przedstawił menedżer pracujący dla inwestora (firma Ib Vogt), po czym odbyła się wizyta terenowa na miejscu inwestycji.</p>
+                      <p>Inne prezentacje, przygotowane przez kadrę kierowniczą lokalnej oczyszczalni ścieków i miejskiego zakładu recyklingu, skupiały się na zagadnieniach produkcji energii z produktów odpadowych (biogaz ze ścieków i odpadów biodegradowalnych), dzięki której przedsiębiorstwa zużywają mniej energii z sieci. Uczestnicy spotkania odwiedzili również oba te miejsca.</p>
+                      <p>Właściciel lokalnej firmy GoldSun przedstawił wspierane przez UE i rząd programy, których celem jest wyposażanie prywatnych domów, budynków publicznych i obiektów komercyjnych w instalacje fotowoltaiczne i magazyny energii.</p>
+                      <p>Podczas wizyty w Centrum Geoturystycznym wójt gminy Zamość wygłosił prezentację omawiającą działania władz lokalnych na rzecz oszczędzania energii poprzez inwestycje w termoizolację budynków publicznych oraz zachęty oferowane w tym zakresie właścicielom prywatnych domów.</p>
+                      <p>Wyjazdy terenowe obejmowały również wizyty w lokalnej elektrowni wodnej oraz w wielu miejscach Roztoczańskiego Parku Narodowego. Pierwsza część wizyty w Parku Narodowym składała się z przemówień i prezentacji wyjaśniających, co Park robi, aby produkować własną energię i ograniczać negatywny wpływ zużycia zasobów na lokalną przyrodę. Następnie odwiedzono wszystkie miejsca i instalacje, o których była mowa w przemówieniach i prezentacjach, a pracownicy Parku pokazali w praktyce, jak one działają.</p>
+                      <p>Zaangażowanie władz lokalnych i lokalnych mediów w znacznym stopniu przyczyniło się do sukcesu spotkania i upowszechnienia Projektu. Wydarzenie pozwoliło zagranicznym uczestnikom zrozumieć, jak idee zielonej transformacji są wdrażane lokalnie, i dostarczyło przykładów dobrych praktyk w zakresie współpracy między władzami lokalnymi, firmami publicznymi i prywatnymi oraz lokalnymi mieszkańcami. Sprawiło też, że lokalni uczestnicy bardziej zainteresowali się korzystaniem z rozwiązań służących oszczędzaniu energii i produkcji czystej energii.</p>
+                    </div></td></tr>
+                  </tbody>
+                </table>
+              </section>
+              <a class="year-summary__more" href="https://www.twintowns.eu/twingreen/" target="_blank" rel="noopener noreferrer">Zobacz, co robią inne miasta partnerskie <span aria-hidden="true">↗</span><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
+            </div>
+          </article>
+
+          <article class="news-entry" data-news-story="twin-green-2026" aria-labelledby="twin-green-title">
+          <div class="lead-story">
+            <div class="lead-story__visual" aria-hidden="true">
+              <span class="story-number">02</span>
+              <div class="orbit orbit--one"></div>
+              <div class="orbit orbit--two"></div>
+              <p>TWIN<br>GREEN</p>
+            </div>
+
+            <div class="lead-story__content">
+              <div class="story-meta">
+                <span class="tag">Spotkanie międzynarodowe</span>
+                <time datetime="2026-08-24">24 sierpnia 2026</time>
+                <span>Zamość</span>
+              </div>
+              <h3 id="twin-green-title">Europejskie miasta rozmawiały w Zamościu o zielonej przyszłości</h3>
+              <p class="story-intro">
+                Zakończyło się zamojskie spotkanie projektu <strong>Twin Green</strong>,
+                poświęconego gospodarce o obiegu zamkniętym, zrównoważonej energii i temu,
+                jak lokalne społeczności mogą wspólnie odpowiadać na wyzwania ekologiczne.
+              </p>
+              <p>
+                Gospodarze z Polski przyjęli przedstawicieli Niemiec, Włoch, Wielkiej Brytanii,
+                Belgii, Hiszpanii i Węgier. Uczestnicy wymieniali doświadczenia oraz poznali
+                rozwiązania, które mogą wspierać transformację energetyczną i racjonalne
+                wykorzystanie zasobów.
+              </p>
+              <p>
+                W czasie obchodów stulecia Parku Miejskiego członkowie SPMPZ i goście z miast
+                partnerskich spotkali się także z prezydentem Zamościa Rafałem Zwolakiem.
+                Rozmowy dotyczyły możliwości dalszej współpracy miasta. Zagraniczni uczestnicy
+                byli goszczeni w domach członków stowarzyszenia — zgodnie z ideą budowania
+                relacji bezpośrednio między mieszkańcami.
+              </p>
+
+              <ul class="country-list" aria-label="Kraje uczestniczące w spotkaniu">
+                <li><span>PL</span> Polska</li>
+                <li><span>DE</span> Niemcy</li>
+                <li><span>IT</span> Włochy</li>
+                <li><span>GB</span> Wielka Brytania</li>
+                <li><span>BE</span> Belgia</li>
+                <li><span>ES</span> Hiszpania</li>
+                <li><span>HU</span> Węgry</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="coverage" aria-labelledby="coverage-title">
+            <div class="coverage__intro">
+              <h3 id="coverage-title">Relacje</h3>
+              <p class="eyebrow">Materiały zewnętrzne</p>
+            </div>
+            <div class="coverage-list">
+              <a
+                class="coverage-link"
+                href="https://www.facebook.com/share/p/198Uct8a7r/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="coverage-link__type">Facebook · Rafał Zwolak</span>
+                <strong>Spotkanie o przyszłej współpracy Zamościa</strong>
+                <span class="coverage-link__action">Otwórz wpis <span aria-hidden="true">↗</span></span>
+              </a>
+              <a
+                class="coverage-link"
+                href="https://www.facebook.com/share/p/18qQkk54jS/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="coverage-link__type">Facebook · Marta Pfeifer</span>
+                <strong>Relacja ze spotkania miast partnerskich</strong>
+                <span class="coverage-link__action">Otwórz wpis <span aria-hidden="true">↗</span></span>
+              </a>
+              <a
+                class="coverage-link"
+                href="https://www.zamojska.pl/artykul/6268%2Czamosc-gospodarzem-miedzynarodowego-spotkania-o-transformacji-energetycznej"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="coverage-link__type">Zamojska.pl · prasa</span>
+                <strong>Zamość gospodarzem rozmów o transformacji energetycznej</strong>
+                <span class="coverage-link__action">Czytaj artykuł <span aria-hidden="true">↗</span></span>
+              </a>
+              <a
+                class="coverage-link"
+                href="https://www.kronikatygodnia.pl/artykul/55329%2Czamosc-gospodarzem-europejskiego-projektu-ekologicznego-twin-green"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="coverage-link__type">Kronika Tygodnia · prasa</span>
+                <strong>Twin Green: europejski projekt ekologiczny w Zamościu</strong>
+                <span class="coverage-link__action">Czytaj artykuł <span aria-hidden="true">↗</span></span>
+              </a>
+            </div>
+          </div>
+
+          <!-- gallery:twin-green-2026:start -->
+        <section class="meeting-gallery" data-meeting-gallery="twin-green-2026" aria-labelledby="gallery-twin-green-2026-title">
+          <a class="meeting-gallery__teaser" href="images/meetings/twin-green-2026/uczestnicy-large.webp" data-gallery-item data-gallery-alt="Uczestnicy międzynarodowego spotkania Twin Green siedzą w sali konferencyjnej" data-gallery-caption="Uczestnicy spotkania podczas części konferencyjnej · Archiwum SPMPZ" aria-label="Otwórz galerię zdjęć: 35 zdjęć">
+            <span class="meeting-gallery__thumbnail">
+              <img src="images/meetings/twin-green-2026/uczestnicy-thumb.webp" width="640" height="296" loading="lazy" decoding="async" alt="Uczestnicy międzynarodowego spotkania Twin Green siedzą w sali konferencyjnej">
+            </span>
+            <span class="meeting-gallery__summary">
+              <p class="eyebrow">Twin Green w obiektywie</p>
+              <h3 id="gallery-twin-green-2026-title">Galeria zdjęć</h3>
+              <span class="meeting-gallery__count">35 zdjęć</span>
+              <strong class="meeting-gallery__action">Zobacz galerię <span aria-hidden="true">→</span></strong>
+            </span>
+          </a>
+          <a href="images/meetings/twin-green-2026/program-large.webp" data-gallery-item data-gallery-alt="Prowadzący omawia program spotkania Twin Green na scenie" data-gallery-caption="Otwarcie i prezentacja programu spotkania · Archiwum SPMPZ" hidden></a>
+          <a href="images/meetings/twin-green-2026/geotermia-large.webp" data-gallery-item data-gallery-alt="Prelegent przedstawia slajd o wykorzystaniu geotermii" data-gallery-caption="Prezentacja poświęcona wykorzystaniu geotermii · Archiwum SPMPZ" hidden></a>
+          <a href="images/meetings/twin-green-2026/pgk-large.webp" data-gallery-item data-gallery-alt="Prelegent podczas prezentacji Przedsiębiorstwa Gospodarki Komunalnej w Zamościu" data-gallery-caption="Prezentacja Przedsiębiorstwa Gospodarki Komunalnej w Zamościu · Archiwum SPMPZ" hidden></a>
+          <a href="images/meetings/twin-green-2026/wystapienie-large.webp" data-gallery-item data-gallery-alt="Uczestniczka spotkania przemawia z mikrofonem na scenie" data-gallery-caption="Wystąpienie podczas międzynarodowego spotkania · Archiwum SPMPZ" hidden></a>
+          <a href="images/meetings/twin-green-2026/dyskusja-large.webp" data-gallery-item data-gallery-alt="Dwaj uczestnicy z mikrofonami podczas dyskusji na scenie" data-gallery-caption="Rozmowa i wymiana doświadczeń uczestników · Archiwum SPMPZ" hidden></a>
+          <a href="images/meetings/twin-green-2026/energia-sloneczna-large.webp" data-gallery-item data-gallery-alt="Prelegent z mikrofonem omawia projekt farmy słonecznej na scenie z flagami państw partnerskich" data-gallery-caption="Prezentacja projektu farmy słonecznej" hidden></a>
+          <a href="images/meetings/twin-green-2026/od-planu-do-energii-large.webp" data-gallery-item data-gallery-alt="Prelegent przedstawia slajd z etapami realizacji farmy słonecznej" data-gallery-caption="Od planu do produkcji energii" hidden></a>
+          <a href="images/meetings/twin-green-2026/uczestnicy-konferencji-large.webp" data-gallery-item data-gallery-alt="Uczestnicy Twin Green z zielonymi identyfikatorami siedzą w rzędach foteli sali konferencyjnej" data-gallery-caption="Uczestnicy podczas prezentacji" hidden></a>
+          <a href="images/meetings/twin-green-2026/rozmowy-przy-stole-large.webp" data-gallery-item data-gallery-alt="Uczestnicy spotkania rozmawiają przy długim nakrytym stole w drewnianym pawilonie" data-gallery-caption="Rozmowy przy wspólnym stole" hidden></a>
+          <a href="images/meetings/twin-green-2026/prezentacja-farmy-slonecznej-large.webp" data-gallery-item data-gallery-alt="Widok sceny z prelegentem i ekranem pokazującym etapy budowy farmy słonecznej" data-gallery-caption="Wymiana doświadczeń o energii słonecznej" hidden></a>
+          <a href="images/meetings/twin-green-2026/spotkanie-gmina-zamosc-large.webp" data-gallery-item data-gallery-alt="Uczestnicy witają się przy ekranie z prezentacją Gminy Zamość w drewnianym pawilonie" data-gallery-caption="Spotkanie z prezentacją Gminy Zamość" hidden></a>
+          <a href="images/meetings/twin-green-2026/rozmowa-gmina-zamosc-large.webp" data-gallery-item data-gallery-alt="Uczestnik przemawia z mikrofonem obok ekranu z napisem Gmina Zamość" data-gallery-caption="Rozmowa podczas spotkania" hidden></a>
+          <a href="images/meetings/twin-green-2026/wspolny-posilek-large.webp" data-gallery-item data-gallery-alt="Uczestnicy Twin Green rozmawiają podczas posiłku przy stoliku w restauracji" data-gallery-caption="Wspólny posiłek i rozmowy uczestników" hidden></a>
+          <a href="images/meetings/twin-green-2026/spotkanie-w-plenerze-large.webp" data-gallery-item data-gallery-alt="Grupa uczestników gromadzi się na placu przed drewnianym pawilonem" data-gallery-caption="Wspólne chwile w plenerze" hidden></a>
+          <a href="images/meetings/twin-green-2026/przy-restauracyjnym-stole-large.webp" data-gallery-item data-gallery-alt="Sześcioro uczestników spotkania pozuje przy restauracyjnym stole z posiłkami" data-gallery-caption="Spotkanie przy restauracyjnym stole" hidden></a>
+          <a href="images/meetings/twin-green-2026/integracja-w-plenerze-large.webp" data-gallery-item data-gallery-alt="Uczestnicy ustawiają się w grupie przed drewnianym budynkiem podczas zajęć w plenerze" data-gallery-caption="Integracja uczestników na świeżym powietrzu" hidden></a>
+          <a href="images/meetings/twin-green-2026/spacer-po-miescie-large.webp" data-gallery-item data-gallery-alt="Uczestnicy spacerują po brukowanym placu przy dużym zabytkowym budynku" data-gallery-caption="Poznawanie zabytków podczas wspólnego spaceru" hidden></a>
+          <a href="images/meetings/twin-green-2026/zwiedzanie-wnetrza-large.webp" data-gallery-item data-gallery-alt="Grupa zwiedzających ogląda wnętrze świątyni ze złotymi świecznikami i malowidłami" data-gallery-caption="Zwiedzanie zabytkowego wnętrza" hidden></a>
+          <a href="images/meetings/twin-green-2026/detale-zabytku-large.webp" data-gallery-item data-gallery-alt="Zwiedzający oglądają świece i zdobienia we wnętrzu zabytkowej świątyni" data-gallery-caption="Poznawanie lokalnego dziedzictwa" hidden></a>
+          <a href="images/meetings/twin-green-2026/pamiatkowe-zdjecie-rzezba-large.webp" data-gallery-item data-gallery-alt="Uczestniczka pozuje obok rzeźby chrząszcza grającego na skrzypcach" data-gallery-caption="Pamiątkowe zdjęcie podczas zwiedzania" hidden></a>
+          <a href="images/meetings/twin-green-2026/wspolne-zdjecie-rzezba-large.webp" data-gallery-item data-gallery-alt="Dwie uczestniczki pozują przy rzeźbie chrząszcza ze skrzypcami" data-gallery-caption="Wspólne zdjęcie przy rzeźbie" hidden></a>
+          <a href="images/meetings/twin-green-2026/historia-i-dziedzictwo-large.webp" data-gallery-item data-gallery-alt="Uczestnicy oglądają malowidła ścienne i wyposażenie zabytkowej świątyni" data-gallery-caption="Historia i dziedzictwo regionu" hidden></a>
+          <a href="images/meetings/twin-green-2026/prezentacja-twin-green-large.webp" data-gallery-item data-gallery-alt="Uczestnik z mikrofonem przemawia przy ekranie z logotypem Twin Green" data-gallery-caption="Prezentacja projektu Twin Green" hidden></a>
+          <a href="images/meetings/twin-green-2026/wystapienie-projektowe-large.webp" data-gallery-item data-gallery-alt="Prelegent czyta z kartki przy ekranie prezentacji Twin Green, a uczestnicy siedzą przy stołach" data-gallery-caption="Wystąpienie podczas spotkania projektowego" hidden></a>
+          <a href="images/meetings/twin-green-2026/czesc-artystyczna-large.webp" data-gallery-item data-gallery-alt="Uczestnicy przy długich stołach oglądają występ zespołu w strojach ludowych" data-gallery-caption="Część artystyczna spotkania" hidden></a>
+          <a href="images/meetings/twin-green-2026/zespol-ludowy-large.webp" data-gallery-item data-gallery-alt="Zespół śpiewa w czerwonych gorsetach i zielonych spódnicach przed uczestnikami spotkania" data-gallery-caption="Występ w strojach ludowych" hidden></a>
+          <a href="images/meetings/twin-green-2026/wspolne-spiewanie-large.webp" data-gallery-item data-gallery-alt="Śpiewające osoby w strojach ludowych stoją w półkolu obok uczestników spotkania" data-gallery-caption="Muzyczne spotkanie z lokalną tradycją" hidden></a>
+          <a href="images/meetings/twin-green-2026/zdjecie-grupowe-altana-large.webp" data-gallery-item data-gallery-alt="Duża grupa uczestników i gospodarzy pozuje przed drewnianą altaną" data-gallery-caption="Wspólne zdjęcie uczestników i gospodarzy" hidden></a>
+          <a href="images/meetings/twin-green-2026/uczestnicy-i-gospodarze-large.webp" data-gallery-item data-gallery-alt="Uczestnicy spotkania pozują z gospodarzami i zespołem w strojach ludowych przed altaną" data-gallery-caption="Uczestnicy i gospodarze spotkania" hidden></a>
+          <a href="images/meetings/twin-green-2026/zajecia-terenowe-large.webp" data-gallery-item data-gallery-alt="Uczestnicy obserwują pokaz przy metalowym urządzeniu na terenie otoczonym drzewami" data-gallery-caption="Pokaz podczas zajęć terenowych" hidden></a>
+          <a href="images/meetings/twin-green-2026/wspolne-zwiedzanie-large.webp" data-gallery-item data-gallery-alt="Grupa uczestników z plecakami rozmawia na słonecznym placu otoczonym zielenią" data-gallery-caption="Wspólne zwiedzanie i rozmowy" hidden></a>
+          <a href="images/meetings/twin-green-2026/spotkanie-przed-pawilonem-large.webp" data-gallery-item data-gallery-alt="Uczestnicy pozują do grupowego zdjęcia na trawniku przed oświetlonym pawilonem" data-gallery-caption="Pamiątkowe zdjęcie podczas spotkania" hidden></a>
+          <a href="images/meetings/twin-green-2026/pamiatkowe-zdjecie-grupy-large.webp" data-gallery-item data-gallery-alt="Grupa uczestników z zielonymi identyfikatorami pozuje przed pawilonem o zmierzchu" data-gallery-caption="Wspólne zdjęcie o zmierzchu" hidden></a>
+          <a href="images/meetings/twin-green-2026/wieczorne-spotkanie-large.webp" data-gallery-item data-gallery-alt="Uczestnicy stoją obok siebie na trawniku przed pawilonem podczas wieczornego spotkania" data-gallery-caption="Wieczorne spotkanie uczestników" hidden></a>
+          <dialog class="gallery-lightbox" data-gallery-dialog aria-labelledby="gallery-twin-green-2026-title">
+            <div class="gallery-lightbox__surface">
+              <button class="gallery-lightbox__close" type="button" data-gallery-close aria-label="Zamknij galerię">×</button>
+              <figure>
+                <img data-gallery-image alt="">
+                <figcaption data-gallery-caption></figcaption>
+              </figure>
+              <div class="gallery-lightbox__controls">
+                <button type="button" data-gallery-previous aria-label="Poprzednie zdjęcie"><span aria-hidden="true">←</span></button>
+                <p data-gallery-status aria-live="polite"></p>
+                <button type="button" data-gallery-next aria-label="Następne zdjęcie"><span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </dialog>
+        </section><!-- gallery:twin-green-2026:end -->
+          </article>
+
+          <article class="news-entry" data-news-story="youth-for-europe-2026" aria-labelledby="youth-for-europe-title">
+            <div class="lead-story lead-story--youth">
+              <div class="lead-story__visual" aria-hidden="true">
+                <span class="story-number">03</span>
+                <div class="orbit orbit--one"></div>
+                <div class="orbit orbit--two"></div>
+                <p>YOUTH FOR<br>EUROPE</p>
+              </div>
+              <div class="lead-story__content">
+                <div class="story-meta">
+                  <span class="tag">Spotkanie młodzieży</span>
+                  <time datetime="2026-08">Sierpień 2026</time>
+                  <span>Zamość</span>
+                </div>
+                <h3 id="youth-for-europe-title">Youth for Europe w Zamościu</h3>
+                <p class="story-intro">Spotkania z cyklu Youth for Europe, które odbywają się co roku z udziałem przedstawicieli zaprzyjaźnionych organizacji z Braunfels, Bagnols-sur-Cèze, Carcaixent, Feltre, Newbury, Kiskunfélegyháza, Eeklo i Zamościa, są od lat stałym elementem ich współpracy.</p>
+                <p>Na tegoroczne spotkanie, które w pierwszym tygodniu sierpnia 2026 roku zorganizowali młodzi członkowie Stowarzyszenia Przyjaciół Miast Partnerskich Zamościa, przybyło dwudziestu młodych obywateli z siedmiu współpracujących z nami miast.</p>
+                <p>Uczestnicy spotkania każdego dnia przygotowywali wspólne posiłki z daniami charakterystycznymi dla kuchni poszczególnych krajów oraz brali udział w licznych zajęciach, dzięki którym mogli poznać atrakcje turystyczne oraz historię i tradycje Zamościa i regionu.</p>
+                <p>Kajakowy spływ na rzece Wieprz, paintball w ośrodku Paintball Kontra w Szewni Dolnej i nauka podstaw gry w golfa prowadzona przez członków Zamojskiego Klubu Golfowego dostarczyły wszystkim wiele sportowych emocji.</p>
+                <p>Nasi goście zapoznali się z tradycjami kulinarnymi regionu dzięki gościnności restauracji Skarbiec Wina, gdzie własnoręcznie przyrządzali lokalne dania pod okiem szefa kuchni, oraz doskonalili swoje taneczne umiejętności podczas warsztatów z tańca ludowego, które odbyły się w Zamojskiej Akademii Kultury dzięki życzliwości dyrektora Zamojskiego Domu Kultury.</p>
+                <p>Informacje o mieście i jego administracji zostały przekazane uczestnikom spotkania osobiście przez Prezydenta Miasta Zamość, pana Rafała Zwolaka, który przyjął całą grupę w zamojskim ratuszu.</p>
+                <p>Intensywny i urozmaicony program spotkania, sprawność jego organizatorów oraz życzliwość i wsparcie lokalnych instytucji sprawiły, że uczestnicy spotkania zgodnie ocenili je jako bardzo udane.</p>
+                <div class="organisation-list" data-partner-organisations>
+                  <h4 id="youth-organisations-title">Organizacje partnerskie</h4>
+                  <ul aria-labelledby="youth-organisations-title">
+                    <li><a href="https://jumelagesbagnols.wixsite.com/jumelages/accueil" target="_blank" rel="noopener noreferrer"><span class="organisation-list__code" aria-hidden="true">FR</span><span class="organisation-list__text"><strong lang="fr">Comité des Jumelages de Bagnols-sur-Cèze</strong><small>Bagnols-sur-Cèze, Francja</small></span><span class="organisation-list__arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a></li>
+                    <li><a href="https://www.partnerschaftsring-braunfels.de/" target="_blank" rel="noopener noreferrer"><span class="organisation-list__code" aria-hidden="true">DE</span><span class="organisation-list__text"><strong lang="de">Partnerschaftsring der Stadt Braunfels</strong><small>Braunfels, Niemcy</small></span><span class="organisation-list__arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a></li>
+                    <li><a href="https://www.facebook.com/Associaci%C3%B3-Municipal-dAgermanament-de-Carcaixent-115559442115602" target="_blank" rel="noopener noreferrer"><span class="organisation-list__code" aria-hidden="true">ES</span><span class="organisation-list__text"><strong lang="ca">Associació Municipal d’Agermanament de Carcaixent</strong><small>Carcaixent, Hiszpania</small></span><span class="organisation-list__arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a></li>
+                    <li><a href="https://www.facebook.com/CISEeklo/" target="_blank" rel="noopener noreferrer"><span class="organisation-list__code" aria-hidden="true">BE</span><span class="organisation-list__text"><strong lang="nl">Comité voor Internationale Samenwerking (CIS Eeklo)</strong><small>Eeklo, Belgia</small></span><span class="organisation-list__arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a></li>
+                    <li><a href="https://www.facebook.com/p/Newbury-Twin-Town-Association-100067586764467/" target="_blank" rel="noopener noreferrer"><span class="organisation-list__code" aria-hidden="true">GB</span><span class="organisation-list__text"><strong lang="en">Newbury Twin Town Association</strong><small>Newbury, Wielka Brytania</small></span><span class="organisation-list__arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a></li>
+                    <li><a href="https://www.twintowns.eu/feltre/" target="_blank" rel="noopener noreferrer"><span class="organisation-list__code" aria-hidden="true">IT</span><span class="organisation-list__text"><strong lang="it">Comitato comunale per i Gemellaggi di Feltre</strong><small>Feltre, Włochy</small></span><span class="organisation-list__arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a></li>
+                    <li><a href="https://www.twintowns.eu/kiskunfelegyhaza/" target="_blank" rel="noopener noreferrer"><span class="organisation-list__code" aria-hidden="true">HU</span><span class="organisation-list__text"><strong lang="hu">Testvérvárosi Egyesület Kiskunfélegyháza</strong><small>Kiskunfélegyháza, Węgry</small></span><span class="organisation-list__arrow" aria-hidden="true">↗</span><span class="visually-hidden"> (otwiera się w nowej karcie)</span></a></li>
+                    <li><span class="organisation-list__plain"><span class="organisation-list__code" aria-hidden="true">PL</span><span class="organisation-list__text"><strong lang="pl">Stowarzyszenie Przyjaciół Miast Partnerskich Zamościa</strong><small>Zamość, Polska</small></span></span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <!-- gallery:youth-for-europe-2026:start -->
+        <section class="meeting-gallery" data-meeting-gallery="youth-for-europe-2026" aria-labelledby="gallery-youth-for-europe-2026-title">
+          <a class="meeting-gallery__teaser" href="images/meetings/youth-for-europe-2026/warsztaty-kulinarne-large.webp" data-gallery-item data-gallery-alt="Uczestnicy Youth for Europe wspólnie przygotowują dania przy długim stole podczas warsztatów kulinarnych" data-gallery-caption="Warsztaty kulinarne podczas Youth for Europe w Zamościu" aria-label="Otwórz galerię zdjęć: 8 zdjęć">
+            <span class="meeting-gallery__thumbnail">
+              <img src="images/meetings/youth-for-europe-2026/warsztaty-kulinarne-thumb.webp" width="640" height="426" loading="lazy" decoding="async" alt="Uczestnicy Youth for Europe wspólnie przygotowują dania przy długim stole podczas warsztatów kulinarnych">
+            </span>
+            <span class="meeting-gallery__summary">
+              <p class="eyebrow">Youth for Europe w obiektywie</p>
+              <h3 id="gallery-youth-for-europe-2026-title">Galeria zdjęć</h3>
+              <span class="meeting-gallery__count">8 zdjęć</span>
+              <strong class="meeting-gallery__action">Zobacz galerię <span aria-hidden="true">→</span></strong>
+            </span>
+          </a>
+          <a href="images/meetings/youth-for-europe-2026/nauka-golfa-large.webp" data-gallery-item data-gallery-alt="Uczestnicy spotkania ćwiczą uderzenia piłek kijami golfowymi na trawiastym terenie" data-gallery-caption="Nauka podstaw gry w golfa" hidden></a>
+          <a href="images/meetings/youth-for-europe-2026/paintball-grupa-large.webp" data-gallery-item data-gallery-alt="Grupowe zdjęcie uczestników Youth for Europe w strojach do paintballa na tle drzew" data-gallery-caption="Wspólne zdjęcie podczas zajęć paintballowych" hidden></a>
+          <a href="images/meetings/youth-for-europe-2026/paintball-uczestnicy-large.webp" data-gallery-item data-gallery-alt="Trzej uczestnicy spotkania pozują do czarno-białego zdjęcia w strojach maskujących do paintballa" data-gallery-caption="Uczestnicy podczas sportowej części spotkania" hidden></a>
+          <a href="images/meetings/youth-for-europe-2026/wspolne-gotowanie-large.webp" data-gallery-item data-gallery-alt="Uczestnik miesza zawartość dużego garnka, a pozostali obserwują przygotowanie dania" data-gallery-caption="Wspólne gotowanie i poznawanie lokalnej kuchni" hidden></a>
+          <a href="images/meetings/youth-for-europe-2026/przygotowanie-potraw-large.webp" data-gallery-item data-gallery-alt="Uczestnicy dodają składniki do garnka podczas warsztatów kulinarnych" data-gallery-caption="Przygotowanie potraw podczas warsztatów" hidden></a>
+          <a href="images/meetings/youth-for-europe-2026/degustacja-large.webp" data-gallery-item data-gallery-alt="Uczestnik nalewa różową zupę z dużego garnka do miseczki trzymanej przez uczestniczkę" data-gallery-caption="Degustacja wspólnie przygotowanego dania" hidden></a>
+          <a href="images/meetings/youth-for-europe-2026/przygotowanie-ciasta-large.webp" data-gallery-item data-gallery-alt="Uczestnicy warsztatów wyrabiają ciasto na drewnianych deskach przy wspólnym stole" data-gallery-caption="Praca z ciastem podczas warsztatów kulinarnych" hidden></a>
+          <dialog class="gallery-lightbox" data-gallery-dialog aria-labelledby="gallery-youth-for-europe-2026-title">
+            <div class="gallery-lightbox__surface">
+              <button class="gallery-lightbox__close" type="button" data-gallery-close aria-label="Zamknij galerię">×</button>
+              <figure>
+                <img data-gallery-image alt="">
+                <figcaption data-gallery-caption></figcaption>
+              </figure>
+              <div class="gallery-lightbox__controls">
+                <button type="button" data-gallery-previous aria-label="Poprzednie zdjęcie"><span aria-hidden="true">←</span></button>
+                <p data-gallery-status aria-live="polite"></p>
+                <button type="button" data-gallery-next aria-label="Następne zdjęcie"><span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </dialog>
+        </section><!-- gallery:youth-for-europe-2026:end -->
+          </article>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="partners section" id="partnerzy" aria-labelledby="partners-title">
+        <div class="shell">
+          <header class="section-heading section-heading--wide">
+            <div>
+              <p class="eyebrow">Sieć przyjaźni</p>
+              <h2 id="partners-title">Na mapie dzielą je kilometry. Łączą je ludzie.</h2>
+            </div>
+            <p>
+              Partnerstwo zaczyna się od oficjalnej umowy, ale żyje dzięki spotkaniom rodzin,
+              młodzieży i lokalnych organizacji.
+            </p>
+          </header>
+
+          <div class="partner-map-region" data-partner-map-region>
+            <div class="partner-map-stage">
+              <div class="partner-map" data-partner-map data-language="pl" role="region" aria-label="Mapa Zamościa i ośmiu miast partnerskich">
+                <p class="partner-map__fallback">Interaktywna mapa Europy</p>
+              </div>
+              <aside class="partner-map__story">
+                <p class="eyebrow">7 Cities</p>
+                <p>
+                  Sieć 7 Cities łączy organizacje z Bagnols-sur-Cèze, Braunfels, Carcaixent,
+                  Eeklo, Feltre, Kiskunfélegyházy i Newbury. Zamość wnosi do niej ósmy głos,
+                  a Loughborough pozostaje bliskim partnerem osobnej wymiany mieszkańców.
+                </p>
+              </aside>
+            </div>
+            <ol class="partner-map__directory" aria-label="Wybierz miasto na mapie">
+              <li><button type="button" data-map-city="zamosc"><span class="partner-map__number">Z</span><span><strong>Zamość</strong><small>Polska</small></span><span class="country-code">PL</span></button></li>
+              <li><button type="button" data-map-city="bagnols-sur-ceze"><span class="partner-map__number">01</span><span><strong>Bagnols-sur-Cèze</strong><small>Francja</small></span><span class="country-code">FR</span></button></li>
+              <li><button type="button" data-map-city="braunfels"><span class="partner-map__number">02</span><span><strong>Braunfels</strong><small>Niemcy</small></span><span class="country-code">DE</span></button></li>
+              <li><button type="button" data-map-city="carcaixent"><span class="partner-map__number">03</span><span><strong>Carcaixent</strong><small>Hiszpania</small></span><span class="country-code">ES</span></button></li>
+              <li><button type="button" data-map-city="eeklo"><span class="partner-map__number">04</span><span><strong>Eeklo</strong><small>Belgia</small></span><span class="country-code">BE</span></button></li>
+              <li><button type="button" data-map-city="feltre"><span class="partner-map__number">05</span><span><strong>Feltre</strong><small>Włochy</small></span><span class="country-code">IT</span></button></li>
+              <li><button type="button" data-map-city="kiskunfelegyhaza"><span class="partner-map__number">06</span><span><strong>Kiskunfélegyháza</strong><small>Węgry</small></span><span class="country-code">HU</span></button></li>
+              <li><button type="button" data-map-city="newbury"><span class="partner-map__number">07</span><span><strong>Newbury</strong><small>Wielka Brytania</small></span><span class="country-code">GB</span></button></li>
+              <li><button type="button" data-map-city="loughborough"><span class="partner-map__number">08</span><span><strong>Loughborough</strong><small>Wielka Brytania</small></span><span class="country-code">GB</span></button></li>
+            </ol>
+            <p class="partner-map__hint">Wybierz miasto, aby zobaczyć informacje i stronę organizacji partnerskiej.</p>
+          </div>
+
+          <div class="partners__footer">
+            <p>
+              Wspólnie tworzymy programy spotkań rodzin, wymian młodzieżowych i projektów
+              tematycznych — co roku w innym mieście.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="projects section" id="projekty" aria-labelledby="projects-title">
+        <div class="shell">
+          <header class="section-heading">
+            <div>
+              <p class="eyebrow">Wspólna praca</p>
+              <h2 id="projects-title">Projekty, które zbliżają</h2>
+            </div>
+            <p>Od ekologii po młodzież, kulturę i codzienne życie nowych mieszkańców Europy.</p>
+          </header>
+
+          <div class="past-projects-intro">
+            <p class="eyebrow">Z wcześniejszych lat</p>
+            <p>Projekty, spotkania i relacje zachowane jako wspólna historia stowarzyszenia.</p>
+          </div>
+
+          <div class="project-stream" data-past-projects>
+            <article class="project-chapter">
+              <div class="project-chapter__number" aria-hidden="true">01</div>
+              <p class="eyebrow">Projekt międzynarodowy · 2022</p>
+              <h3>ImagE50</h3>
+              <p>Dokumentacja zakończonego przedsięwzięcia poświęconego europejskiej współpracy.</p>
+              <a href="report_22/report.pdf">Otwórz raport <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="project-chapter">
+              <div class="project-chapter__number" aria-hidden="true">02</div>
+              <p class="eyebrow">Integracja · 2016–2018</p>
+              <h3>Migration and Integration</h3>
+              <p>Europejska rozmowa o migracji, obywatelstwie i doświadczeniach lokalnych społeczności.</p>
+              <a href="migration_project_pl.html">Zobacz projekt i materiały <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="project-chapter">
+              <div class="project-chapter__number" aria-hidden="true">03</div>
+              <p class="eyebrow">Młodzież</p>
+              <h3>Youth for Europe</h3>
+              <p>Młodzi ludzie z ośmiu miast uczą się współpracy i poznają Europę bez podręcznikowych skrótów.</p>
+              <a href="projects_pl.html">Więcej o projekcie <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="project-chapter">
+              <div class="project-chapter__number" aria-hidden="true">04</div>
+              <p class="eyebrow">Wymiana mieszkańców</p>
+              <h3>Zamość × Loughborough</h3>
+              <p>Coroczne wizyty, pobyt w domach gospodarzy i przyjaźnie budowane przez lata.</p>
+              <a href="projects_pl.html">Poznaj historię wymiany <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="project-chapter">
+              <div class="project-chapter__number" aria-hidden="true">05</div>
+              <p class="eyebrow">Kultura i solidarność</p>
+              <h3>Weaving a Europe of Solidarity</h3>
+              <p>Rzemiosło, wolontariat i rozmowy łączące młodych Europejczyków ponad granicami.</p>
+              <a href="weaving_pl.html">Poznaj projekt <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="project-chapter">
+              <div class="project-chapter__number" aria-hidden="true">06</div>
+              <p class="eyebrow">Spotkania i wspomnienia · 2015–2017</p>
+              <h3>Historie ze wspólnych podróży</h3>
+              <p>Relacje uczestników z Belgii, Węgier, Turcji i innych miejsc.</p>
+              <a href="projects_history_pl.html">Poznaj wcześniejsze spotkania <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about section" id="o-nas" aria-labelledby="about-title">
+        <div class="about-flow shell">
+          <div class="about__statement">
+            <p class="eyebrow">Po co jesteśmy</p>
+            <h2 id="about-title">Partnerstwo miast ma sens wtedy, gdy spotykają się ludzie.</h2>
+          </div>
+          <div class="about__copy">
+            <p class="about__lead">
+              Od 2003 roku pomagamy mieszkańcom Zamościa i okolic nawiązywać bezpośrednie
+              relacje z mieszkańcami miast partnerskich.
+            </p>
+            <p>
+              Promujemy Zamość, jego kulturę i historię, organizujemy wymiany, wspieramy naukę
+              języków oraz działania na rzecz integracji europejskiej. Jesteśmy otwarci na
+              współpracę z osobami, szkołami i organizacjami, dla których ciekawość innych
+              kultur jest początkiem porozumienia.
+            </p>
+            <a class="text-link" href="about_pl.html">Poznaj pełną historię stowarzyszenia <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="value-list" aria-label="Wartości stowarzyszenia">
+            <li><span>01</span><strong>Spotkanie</strong><small>bezpośrednio, nie tylko oficjalnie</small></li>
+            <li><span>02</span><strong>Ciekawość</strong><small>języków, kultur i codzienności</small></li>
+            <li><span>03</span><strong>Współpraca</strong><small>lokalnie i ponad granicami</small></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="join section" id="dolacz" aria-labelledby="join-title">
+        <div class="join__inner shell">
+          <div>
+            <p class="eyebrow">Jest miejsce dla Ciebie</p>
+            <h2 id="join-title">Następna europejska historia może zacząć się w Zamościu.</h2>
+          </div>
+          <div class="join__action">
+            <p>
+              Chcesz uczestniczyć w wymianie, przyjąć gości, pomóc przy wydarzeniu albo po prostu
+              dowiedzieć się więcej? Napisz do nas.
+            </p>
+            <a class="button button--primary" href="mailto:kontakt@spmpz.zamosc.pl">kontakt@spmpz.zamosc.pl</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact section" id="kontakt" aria-labelledby="contact-title">
+        <div class="contact__inner shell">
+          <div>
+            <p class="eyebrow">Kontakt i dokumenty</p>
+            <h2 id="contact-title">Porozmawiajmy</h2>
+            <p>
+              Najprościej skontaktować się z nami mailowo. Odpowiemy na pytania dotyczące
+              członkostwa, projektów i współpracy.
+            </p>
+            <a class="contact__email" href="mailto:kontakt@spmpz.zamosc.pl">kontakt@spmpz.zamosc.pl</a>
+          </div>
+
+          <dl class="registry-data">
+            <div><dt>Forma prawna</dt><dd>Stowarzyszenie</dd></div>
+            <div><dt>KRS</dt><dd>0000158936</dd></div>
+            <div><dt>NIP</dt><dd>922-26-16-692</dd></div>
+            <div><dt>REGON</dt><dd>951194700</dd></div>
+            <div><dt>Rok powstania</dt><dd>2003</dd></div>
+          </dl>
+
+          <nav class="document-links" aria-label="Dokumenty stowarzyszenia">
+            <a href="statute_pl.pdf">Statut <span>PDF ↗</span></a>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner shell">
+        <div class="brand brand--footer">
+          <img class="brand__mark" src="images/site/spmpz-logo.png" width="192" height="172" alt="">
+          <span class="brand__name">
+            <strong>SPMPZ</strong>
+            <span>Stowarzyszenie Przyjaciół Miast Partnerskich Zamościa</span>
+          </span>
+        </div>
+        <nav aria-label="Podstrony">
+          <a href="about_pl.html">O nas</a>
+          <a href="projects_pl.html">Projekty</a>
+          <a href="partners_pl.html">Partnerzy</a>
+          <a href="english.html" lang="en">English</a>
+        </nav>
+        <div class="site-footer__meta">
+          <p>© 2026 SPMPZ</p>
+          <p>Zdjęcia</p>
+          <a href="#top">Na górę <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

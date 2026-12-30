@@ -1,0 +1,439 @@
+{
+  "id": "twin-green-2026",
+  "eyebrow": {
+    "pl": "Twin Green w obiektywie",
+    "en": "Twin Green in pictures"
+  },
+  "pages": {
+    "pl": "index.html",
+    "en": "english.html"
+  },
+  "photos": [
+    {
+      "id": "uczestnicy",
+      "source": "uczestnicy.jpeg",
+      "alt": {
+        "pl": "Uczestnicy międzynarodowego spotkania Twin Green siedzą w sali konferencyjnej",
+        "en": "Participants of the international Twin Green meeting seated in a conference room"
+      },
+      "caption": {
+        "pl": "Uczestnicy spotkania podczas części konferencyjnej",
+        "en": "Participants during the conference session"
+      },
+      "credit": "Archiwum SPMPZ"
+    },
+    {
+      "id": "program",
+      "source": "program.jpeg",
+      "alt": {
+        "pl": "Prowadzący omawia program spotkania Twin Green na scenie",
+        "en": "A host presents the Twin Green meeting programme on stage"
+      },
+      "caption": {
+        "pl": "Otwarcie i prezentacja programu spotkania",
+        "en": "Opening and presentation of the meeting programme"
+      },
+      "credit": "Archiwum SPMPZ"
+    },
+    {
+      "id": "geotermia",
+      "source": "geotermia.jpeg",
+      "alt": {
+        "pl": "Prelegent przedstawia slajd o wykorzystaniu geotermii",
+        "en": "A speaker presents a slide about geothermal energy"
+      },
+      "caption": {
+        "pl": "Prezentacja poświęcona wykorzystaniu geotermii",
+        "en": "A presentation on the use of geothermal energy"
+      },
+      "credit": "Archiwum SPMPZ"
+    },
+    {
+      "id": "pgk",
+      "source": "pgk.jpeg",
+      "alt": {
+        "pl": "Prelegent podczas prezentacji Przedsiębiorstwa Gospodarki Komunalnej w Zamościu",
+        "en": "A speaker during a presentation by the Municipal Services Company in Zamość"
+      },
+      "caption": {
+        "pl": "Prezentacja Przedsiębiorstwa Gospodarki Komunalnej w Zamościu",
+        "en": "Presentation by the Municipal Services Company in Zamość"
+      },
+      "credit": "Archiwum SPMPZ"
+    },
+    {
+      "id": "wystapienie",
+      "source": "wystapienie.jpeg",
+      "alt": {
+        "pl": "Uczestniczka spotkania przemawia z mikrofonem na scenie",
+        "en": "A meeting participant speaks into a microphone on stage"
+      },
+      "caption": {
+        "pl": "Wystąpienie podczas międzynarodowego spotkania",
+        "en": "A speech during the international meeting"
+      },
+      "credit": "Archiwum SPMPZ"
+    },
+    {
+      "id": "dyskusja",
+      "source": "dyskusja.jpeg",
+      "alt": {
+        "pl": "Dwaj uczestnicy z mikrofonami podczas dyskusji na scenie",
+        "en": "Two participants with microphones during an on-stage discussion"
+      },
+      "caption": {
+        "pl": "Rozmowa i wymiana doświadczeń uczestników",
+        "en": "Discussion and exchange of experience between participants"
+      },
+      "credit": "Archiwum SPMPZ"
+    },
+    {
+      "id": "energia-sloneczna",
+      "source": "WhatsApp Image 2026-09-02 at 20.52.53.jpeg",
+      "alt": {
+        "pl": "Prelegent z mikrofonem omawia projekt farmy słonecznej na scenie z flagami państw partnerskich",
+        "en": "A speaker with a microphone discusses a solar farm project on a stage with partner-country flags"
+      },
+      "caption": {
+        "pl": "Prezentacja projektu farmy słonecznej",
+        "en": "Presentation of a solar farm project"
+      }
+    },
+    {
+      "id": "od-planu-do-energii",
+      "source": "WhatsApp Image 2026-09-02 at 20.52.53 (1).jpeg",
+      "alt": {
+        "pl": "Prelegent przedstawia slajd z etapami realizacji farmy słonecznej",
+        "en": "A speaker presents a slide showing the stages of developing a solar farm"
+      },
+      "caption": {
+        "pl": "Od planu do produkcji energii",
+        "en": "From planning to energy production"
+      }
+    },
+    {
+      "id": "uczestnicy-konferencji",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.21.jpeg",
+      "alt": {
+        "pl": "Uczestnicy Twin Green z zielonymi identyfikatorami siedzą w rzędach foteli sali konferencyjnej",
+        "en": "Twin Green participants with green lanyards sit in rows of conference-room seats"
+      },
+      "caption": {
+        "pl": "Uczestnicy podczas prezentacji",
+        "en": "Participants during a presentation"
+      }
+    },
+    {
+      "id": "rozmowy-przy-stole",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.22.jpeg",
+      "alt": {
+        "pl": "Uczestnicy spotkania rozmawiają przy długim nakrytym stole w drewnianym pawilonie",
+        "en": "Meeting participants talk at a long laid table in a wooden pavilion"
+      },
+      "caption": {
+        "pl": "Rozmowy przy wspólnym stole",
+        "en": "Conversations around a shared table"
+      }
+    },
+    {
+      "id": "prezentacja-farmy-slonecznej",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.22 (1).jpeg",
+      "alt": {
+        "pl": "Widok sceny z prelegentem i ekranem pokazującym etapy budowy farmy słonecznej",
+        "en": "View of the stage with a speaker and a screen showing the stages of building a solar farm"
+      },
+      "caption": {
+        "pl": "Wymiana doświadczeń o energii słonecznej",
+        "en": "Sharing experience of solar energy"
+      }
+    },
+    {
+      "id": "spotkanie-gmina-zamosc",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.22 (2).jpeg",
+      "alt": {
+        "pl": "Uczestnicy witają się przy ekranie z prezentacją Gminy Zamość w drewnianym pawilonie",
+        "en": "Participants greet one another beside a screen displaying a presentation about Zamość Municipality"
+      },
+      "caption": {
+        "pl": "Spotkanie z prezentacją Gminy Zamość",
+        "en": "Meeting featuring a presentation about Zamość Municipality"
+      }
+    },
+    {
+      "id": "rozmowa-gmina-zamosc",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.22 (3).jpeg",
+      "alt": {
+        "pl": "Uczestnik przemawia z mikrofonem obok ekranu z napisem Gmina Zamość",
+        "en": "A participant speaks into a microphone beside a screen labelled Zamość Municipality"
+      },
+      "caption": {
+        "pl": "Rozmowa podczas spotkania",
+        "en": "Conversation during the meeting"
+      }
+    },
+    {
+      "id": "wspolny-posilek",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.23.jpeg",
+      "alt": {
+        "pl": "Uczestnicy Twin Green rozmawiają podczas posiłku przy stoliku w restauracji",
+        "en": "Twin Green participants talk over a meal at a restaurant table"
+      },
+      "caption": {
+        "pl": "Wspólny posiłek i rozmowy uczestników",
+        "en": "A shared meal and conversations"
+      }
+    },
+    {
+      "id": "spotkanie-w-plenerze",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.23 (1).jpeg",
+      "alt": {
+        "pl": "Grupa uczestników gromadzi się na placu przed drewnianym pawilonem",
+        "en": "A group of participants gathers in front of a wooden pavilion"
+      },
+      "caption": {
+        "pl": "Wspólne chwile w plenerze",
+        "en": "Time together outdoors"
+      }
+    },
+    {
+      "id": "przy-restauracyjnym-stole",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.23 (2).jpeg",
+      "alt": {
+        "pl": "Sześcioro uczestników spotkania pozuje przy restauracyjnym stole z posiłkami",
+        "en": "Six meeting participants pose at a restaurant table with meals"
+      },
+      "caption": {
+        "pl": "Spotkanie przy restauracyjnym stole",
+        "en": "Gathering around a restaurant table"
+      }
+    },
+    {
+      "id": "integracja-w-plenerze",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.23 (3).jpeg",
+      "alt": {
+        "pl": "Uczestnicy ustawiają się w grupie przed drewnianym budynkiem podczas zajęć w plenerze",
+        "en": "Participants gather in front of a wooden building during outdoor activities"
+      },
+      "caption": {
+        "pl": "Integracja uczestników na świeżym powietrzu",
+        "en": "Participants spending time together outdoors"
+      }
+    },
+    {
+      "id": "spacer-po-miescie",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.25.jpeg",
+      "alt": {
+        "pl": "Uczestnicy spacerują po brukowanym placu przy dużym zabytkowym budynku",
+        "en": "Participants walk across a paved square beside a large historic building"
+      },
+      "caption": {
+        "pl": "Poznawanie zabytków podczas wspólnego spaceru",
+        "en": "Discovering historic buildings on a walk together"
+      }
+    },
+    {
+      "id": "zwiedzanie-wnetrza",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.25 (1).jpeg",
+      "alt": {
+        "pl": "Grupa zwiedzających ogląda wnętrze świątyni ze złotymi świecznikami i malowidłami",
+        "en": "A group of visitors explores a church interior with golden candle stands and wall paintings"
+      },
+      "caption": {
+        "pl": "Zwiedzanie zabytkowego wnętrza",
+        "en": "Exploring a historic interior"
+      }
+    },
+    {
+      "id": "detale-zabytku",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.25 (2).jpeg",
+      "alt": {
+        "pl": "Zwiedzający oglądają świece i zdobienia we wnętrzu zabytkowej świątyni",
+        "en": "Visitors look at candles and decorative details inside a historic church"
+      },
+      "caption": {
+        "pl": "Poznawanie lokalnego dziedzictwa",
+        "en": "Discovering local heritage"
+      }
+    },
+    {
+      "id": "pamiatkowe-zdjecie-rzezba",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.25 (3).jpeg",
+      "alt": {
+        "pl": "Uczestniczka pozuje obok rzeźby chrząszcza grającego na skrzypcach",
+        "en": "A participant poses beside a sculpture of a beetle playing the violin"
+      },
+      "caption": {
+        "pl": "Pamiątkowe zdjęcie podczas zwiedzania",
+        "en": "A souvenir photo during sightseeing"
+      }
+    },
+    {
+      "id": "wspolne-zdjecie-rzezba",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.25 (4).jpeg",
+      "alt": {
+        "pl": "Dwie uczestniczki pozują przy rzeźbie chrząszcza ze skrzypcami",
+        "en": "Two participants pose beside a sculpture of a beetle with a violin"
+      },
+      "caption": {
+        "pl": "Wspólne zdjęcie przy rzeźbie",
+        "en": "A photo together beside the sculpture"
+      }
+    },
+    {
+      "id": "historia-i-dziedzictwo",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.25 (5).jpeg",
+      "alt": {
+        "pl": "Uczestnicy oglądają malowidła ścienne i wyposażenie zabytkowej świątyni",
+        "en": "Participants view wall paintings and furnishings inside a historic church"
+      },
+      "caption": {
+        "pl": "Historia i dziedzictwo regionu",
+        "en": "The region's history and heritage"
+      }
+    },
+    {
+      "id": "prezentacja-twin-green",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.25 (6).jpeg",
+      "alt": {
+        "pl": "Uczestnik z mikrofonem przemawia przy ekranie z logotypem Twin Green",
+        "en": "A participant speaks into a microphone beside a screen displaying the Twin Green logo"
+      },
+      "caption": {
+        "pl": "Prezentacja projektu Twin Green",
+        "en": "Presentation of the Twin Green project"
+      }
+    },
+    {
+      "id": "wystapienie-projektowe",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.26.jpeg",
+      "alt": {
+        "pl": "Prelegent czyta z kartki przy ekranie prezentacji Twin Green, a uczestnicy siedzą przy stołach",
+        "en": "A speaker reads from a sheet beside the Twin Green presentation screen while participants sit at tables"
+      },
+      "caption": {
+        "pl": "Wystąpienie podczas spotkania projektowego",
+        "en": "A speech during the project meeting"
+      }
+    },
+    {
+      "id": "czesc-artystyczna",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.26 (1).jpeg",
+      "alt": {
+        "pl": "Uczestnicy przy długich stołach oglądają występ zespołu w strojach ludowych",
+        "en": "Participants seated at long tables watch a group perform in folk costumes"
+      },
+      "caption": {
+        "pl": "Część artystyczna spotkania",
+        "en": "The artistic programme of the meeting"
+      }
+    },
+    {
+      "id": "zespol-ludowy",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.26 (2).jpeg",
+      "alt": {
+        "pl": "Zespół śpiewa w czerwonych gorsetach i zielonych spódnicach przed uczestnikami spotkania",
+        "en": "A group wearing red bodices and green skirts sings in front of meeting participants"
+      },
+      "caption": {
+        "pl": "Występ w strojach ludowych",
+        "en": "A performance in folk costumes"
+      }
+    },
+    {
+      "id": "wspolne-spiewanie",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.26 (3).jpeg",
+      "alt": {
+        "pl": "Śpiewające osoby w strojach ludowych stoją w półkolu obok uczestników spotkania",
+        "en": "Singers in folk costumes stand in a semicircle beside meeting participants"
+      },
+      "caption": {
+        "pl": "Muzyczne spotkanie z lokalną tradycją",
+        "en": "A musical encounter with local traditions"
+      }
+    },
+    {
+      "id": "zdjecie-grupowe-altana",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.26 (4).jpeg",
+      "alt": {
+        "pl": "Duża grupa uczestników i gospodarzy pozuje przed drewnianą altaną",
+        "en": "A large group of participants and hosts poses in front of a wooden gazebo"
+      },
+      "caption": {
+        "pl": "Wspólne zdjęcie uczestników i gospodarzy",
+        "en": "A group photo of participants and hosts"
+      }
+    },
+    {
+      "id": "uczestnicy-i-gospodarze",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.26 (5).jpeg",
+      "alt": {
+        "pl": "Uczestnicy spotkania pozują z gospodarzami i zespołem w strojach ludowych przed altaną",
+        "en": "Meeting participants pose with hosts and a group in folk costumes in front of a gazebo"
+      },
+      "caption": {
+        "pl": "Uczestnicy i gospodarze spotkania",
+        "en": "Meeting participants and hosts"
+      }
+    },
+    {
+      "id": "zajecia-terenowe",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.26 (6).jpeg",
+      "alt": {
+        "pl": "Uczestnicy obserwują pokaz przy metalowym urządzeniu na terenie otoczonym drzewami",
+        "en": "Participants watch a demonstration beside a metal device in an area surrounded by trees"
+      },
+      "caption": {
+        "pl": "Pokaz podczas zajęć terenowych",
+        "en": "A demonstration during outdoor activities"
+      }
+    },
+    {
+      "id": "wspolne-zwiedzanie",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.26 (7).jpeg",
+      "alt": {
+        "pl": "Grupa uczestników z plecakami rozmawia na słonecznym placu otoczonym zielenią",
+        "en": "A group of participants with backpacks talks on a sunny square surrounded by greenery"
+      },
+      "caption": {
+        "pl": "Wspólne zwiedzanie i rozmowy",
+        "en": "Sightseeing and conversations together"
+      }
+    },
+    {
+      "id": "spotkanie-przed-pawilonem",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.26 (8).jpeg",
+      "alt": {
+        "pl": "Uczestnicy pozują do grupowego zdjęcia na trawniku przed oświetlonym pawilonem",
+        "en": "Participants pose for a group photo on the lawn in front of an illuminated pavilion"
+      },
+      "caption": {
+        "pl": "Pamiątkowe zdjęcie podczas spotkania",
+        "en": "A souvenir photo during the meeting"
+      }
+    },
+    {
+      "id": "pamiatkowe-zdjecie-grupy",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.26 (9).jpeg",
+      "alt": {
+        "pl": "Grupa uczestników z zielonymi identyfikatorami pozuje przed pawilonem o zmierzchu",
+        "en": "A group of participants with green lanyards poses in front of a pavilion at dusk"
+      },
+      "caption": {
+        "pl": "Wspólne zdjęcie o zmierzchu",
+        "en": "A group photo at dusk"
+      }
+    },
+    {
+      "id": "wieczorne-spotkanie",
+      "source": "WhatsApp Image 2026-09-02 at 20.54.27 (1).jpeg",
+      "alt": {
+        "pl": "Uczestnicy stoją obok siebie na trawniku przed pawilonem podczas wieczornego spotkania",
+        "en": "Participants stand together on a lawn in front of a pavilion during an evening gathering"
+      },
+      "caption": {
+        "pl": "Wieczorne spotkanie uczestników",
+        "en": "An evening gathering of participants"
+      }
+    }
+  ]
+}

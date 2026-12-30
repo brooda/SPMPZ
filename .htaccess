@@ -1,2 +1,33 @@
 AddHandler application/x-httpd-php55 php
 php_value memory_limit 256M
+
+# ES modules are rejected by browsers when served as application/octet-stream.
+AddType application/javascript .mjs
+
+# SPMPZ technical SEO. Only the production domain is redirected: local previews remain usable.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?spmpz\.zamosc\.pl$ [NC]
+  RewriteRule ^(?:index_en|index_enn|en/index)\.html$ https://spmpz.zamosc.pl/english.html [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?spmpz\.zamosc\.pl$ [NC]
+  RewriteRule ^o_nas\.html$ https://spmpz.zamosc.pl/about_pl.html [R=301,L]
+
+  # THE_REQUEST distinguishes a direct /index.html request from DirectoryIndex processing.
+  RewriteCond %{HTTP_HOST} ^(www\.)?spmpz\.zamosc\.pl$ [NC]
+  RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
+  RewriteRule ^index\.html$ https://spmpz.zamosc.pl/ [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?spmpz\.zamosc\.pl$ [NC]
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://spmpz.zamosc.pl%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# Compress text responses; already-compressed photographs are excluded.
+<IfModule mod_filter.c>
+  <IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript text/javascript application/json application/geo+json application/xml text/xml image/svg+xml
+  </IfModule>
+</IfModule>
